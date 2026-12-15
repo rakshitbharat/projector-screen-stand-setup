@@ -234,8 +234,8 @@
             <div class="v mono" id="mSideRodBow">0.05"</div>
           </div>
           <div class="metric-card">
-            <div class="k">Corner Cord Tension</div>
-            <div class="v mono" id="mCordTens">4.9 lb / cord</div>
+            <div class="k">Cloth / Ring-Lock Cord</div>
+            <div class="v mono" id="mCordTens">4.9 / 4.8 lb</div>
           </div>
           <div class="metric-card">
             <div class="k">Screen Tipping / Wind</div>
@@ -314,8 +314,8 @@
       <div class="vp-legend">
         <span><span class="dot" style="background:#f5f7fa;border:1px solid #6e7681;"></span>All White PVC Pipes (Same 1 SKU — 58 pcs)</span>
         <span><span class="dot" style="background:#dce2ea;"></span>White PVC Fittings</span>
-        <span><span class="dot" style="background:#94a3b8;border:1px solid #cbd5e1;"></span>4 × M6 (1/4") Stainless Corner Eye-Bolts</span>
-        <span><span class="dot" style="background:#f59e0b;"></span>4 Through-Bore Cords (8 Corner Ties)</span>
+        <span><span class="dot" style="background:#f59e0b;"></span>Rope-Only Twin-Loop Corner Lock + Through-Bore Cords (Zero Metal)</span>
+        <span><span class="dot" style="background:#8f6b47;"></span>Free-Size Tabletop</span>
       </div>
 
       <div class="vp-help">Left-drag: Orbit · Scroll: Zoom · Right-drag / Shift+drag: Pan</div>
@@ -382,30 +382,35 @@
       const qY = state.clothPullLb / rodHLen;                // vertical cloth elastic stretch (lb/in)
       const qX = (state.clothPullLb * (IMG_H / IMG_W)) / rodVLen; // proportional horizontal stretch (lb/in)
 
-      // --- 1) Exact Cord Geometry & Vector Force Balance at the 4 Corner Fittings (d = 0, Zero-Slip Lock!) ---
-      // Both cords at each corner wrap directly over the 90° Corner Elbow (top) or Tee crotch (bottom).
-      // Because the wrap is mechanically trapped between the perpendicular branches, slip is impossible (even at μ_s = 0),
-      // AND the point-load moment arm on the outer top/bottom bars drops to d = 0 (zero bending moment from cloth pull!).
+      // --- 1) Exact Cord Geometry & Twin Free-Ring Kinematic Lock (a^2 + b^2 = L_AB^2!) ---
+      // At each corner, Ring A encircles the horizontal bar right against the fitting socket lip (dAnchor = a_min),
+      // and Ring B encircles the vertical post right against the fitting socket lip (b_min = a_min).
+      // A taut diagonal bridge cord ties Ring A directly to Ring B:
+      //   - Ring A cannot slide away (da > 0) because that forces Ring B INTO the solid fitting lip (db < 0 -> blocked!).
+      //   - Ring B cannot slide away (db > 0) because that forces Ring A INTO the solid fitting lip (da < 0 -> blocked!).
+      //   - Neither ring can roll off in +/-Z because both fully encircle the PVC pipes!
+      //   - Zero drilling on any pipe OR fitting!
       const sHalfW = scrW / 2;
-      const dAnchor = 0.0; // Positive mechanical lock right at corner fitting node!
+      const dAnchor = spec.gDim + spec.socketDepth + 0.25; // exact distance from corner center to free ring butt-stopped on fitting lip (~2.5")
       const scrCenterY = (yBotBar + yTopBar) / 2;
       const yRodTop = scrCenterY + IMG_H / 2 + spec.od / 2 + 0.12;
       const yRodBot = scrCenterY - IMG_H / 2 - spec.od / 2 - 0.12;
       const rodHalfH = rodHLen / 2;
       const rodHalfV = rodVLen / 2;
 
-      // Top rod corner cord vector: from rod bore (rodHalfH, yRodTop) to exact corner elbow (sHalfW, yTopBar)
-      const dxH = sHalfW - rodHalfH;
-      const dyH = yTopBar - yRodTop;
+      // Top rod corner cord vector: from rod bore (rodHalfH, yRodTop) to Ring A on outer top bar (sHalfW - dAnchor, yTopBar - rPipe)
+      const dxH = (sHalfW - dAnchor) - rodHalfH;
+      const dyH = (yTopBar - spec.od / 2) - yRodTop;
       const cordLenH = Math.hypot(dxH, dyH);
       const sinH = Math.max(0.25, dyH / cordLenH);
       const cosH = Math.max(0.0, dxH / cordLenH);
 
-      // Side rod corner cord vector: from side rod bore (xRodR, scrCenterY + rodHalfV) to exact corner elbow (sHalfW, yTopBar)
-      const dxV = sHalfW - (IMG_W / 2 + spec.od / 2 + 0.12);
-      const dyV = yTopBar - (scrCenterY + rodHalfV);
+      // Side rod corner cord vector: from side rod bore to Ring B on vertical post (sHalfW - rPipe, yTopBar - dAnchor)
+      const dxV = (sHalfW - spec.od / 2) - (IMG_W / 2 + spec.od / 2 + 0.12);
+      const dyV = (yTopBar - dAnchor) - (scrCenterY + rodHalfV);
       const cordLenV = Math.hypot(dxV, dyV);
       const cosV = Math.max(0.25, dxV / cordLenV);
+      const sinV = Math.max(0.0, dyV / cordLenV);
 
       // --- 2) Top Inner Cloth Rod (Pin-Pin Beam under gravity + cloth weight + downward cloth pull) ---
       // Using a continuous through-cord inside the hollow PVC pipe bore prevents unglued couplings from pulling apart!
@@ -438,9 +443,14 @@
       // --- 5) Outer Top Bar (Exact Roark Case 1c: Self-weight + 2 symmetric point loads P at distance dAnchor from ends!) ---
       const deltaSelfOuter = (5 * wTopOuterSelf * Math.pow(scrW, 4)) / (384 * EI_topOuter);
       const deltaPointOuter = (F_topEndY * dAnchor * (3 * scrW * scrW - 4 * dAnchor * dAnchor)) / (24 * EI_topOuter);
-      // Axial compression in outer top bar from top corner cords + upper side rod cords
+      // Axial compression in outer top bar from top corner cord + side rod cord
       const F_sideEndX = 0.5 * qX * rodVLen;
-      const N_outerComp = (T_topCord * cosH) + F_sideEndX;
+      const T_sideCord = F_sideEndX / cosV;
+      const F_Ax = T_topCord * cosH; // inward pull on Ring A along horizontal pipe
+      const F_By = T_sideCord * sinV; // downward pull on Ring B along vertical pipe
+      // Exact tension in the 45° diagonal bridge cord locking Ring A & Ring B: T_AB = sqrt(2) * max(F_Ax, F_By)
+      const T_ringLock = Math.SQRT2 * Math.max(F_Ax, F_By);
+      const N_outerComp = F_Ax + F_sideEndX;
       const Pcr_outer = (Math.PI * Math.PI * EI_topOuter) / (scrW * scrW);
       const pDeltaFactor = N_outerComp < Pcr_outer * 0.9 ? (1 / (1 - N_outerComp / Pcr_outer)) : 10.0;
       const nOuterCouplings = lay.nW - 1;
@@ -492,7 +502,7 @@
 
       return {
         outerTopSag, outerBotSagDown, topRodSag, botRodDeflUp, sideRodBow,
-        T_topCord, N_outerComp, Pcr_outer, dAnchor, sandLb,
+        T_topCord, T_ringLock, N_outerComp, Pcr_outer, dAnchor, sandLb,
         totalScrMass, yCG_scr, tipAngleScrDeg, maxWindMph, tipAnglePrjDeg, qY
       };
     }
@@ -651,44 +661,44 @@
       function add3Way(p,d1,d2,d3,ev){ const c=V3.add(p,V3.scale(ev,ex*11)); opaque.addSphere(c,rFit*1.08,COL_FITTING,8,12); opaque.addCylinder(c,V3.add(c,V3.scale(d1,2.1)),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(d2,2.1)),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(d3,2.1)),rFit,COL_FITTING,14); inv.corner3Way++; }
       function add4Way(p,dX,dZ,ev){ const c=V3.add(p,V3.scale(ev,ex*11)); opaque.addSphere(c,rFit*1.08,COL_FITTING,8,12); opaque.addCylinder(V3.sub(c,[0,2.1,0]),V3.add(c,[0,2.1,0]),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(dX,2.1)),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(dZ,2.1)),rFit,COL_FITTING,14); inv.side4Way++; }
       function addCap(p,d,ev){ const c=V3.add(p,V3.scale(ev,ex*13)); opaque.addCylinder(V3.sub(c,V3.scale(d,0.9)),V3.add(c,V3.scale(d,0.8)),rFit,COL_FITTING,14); opaque.addSphere(V3.add(c,V3.scale(d,0.8)),rFit*0.96,COL_FITTING,6,12); inv.cap++; }
-      function addCornerEyeBolt(cornerPos, sx, sy) {
-        // Real 1/4" (M6) 304 Stainless Closed Eye-Bolt bolted at 45° through the inner crotch wall of the PVC corner fitting!
-        // Nut & washer sit inside the empty fitting center cavity (zero interference with dry-fit pipes; zero drilling on any of the 58 pipes!).
-        // Closed steel O-ring provides 100% 3D mechanical capture (zero X, Y, or Z slip/roll-off!).
-        const inDir = [-sx * 0.7071, -sy * 0.7071, 0]; // inward 45° toward cloth corner
-        const perpXY = [sy * 0.7071, -sx * 0.7071, 0]; // orthogonal vector in XY plane for the O-ring
-        const pWall = V3.add(cornerPos, V3.scale(inDir, rFit * 0.76));
-        const pWasherOut = V3.add(pWall, V3.scale(inDir, 0.16));
-        const pShankEnd = V3.add(pWasherOut, V3.scale(inDir, 0.48));
-        const ringR = 0.54;
-        const pRingCenter = V3.add(pShankEnd, V3.scale(inDir, ringR));
-
-        // 1. Wide stainless fender washer seated flush against the inner PVC crotch wall
-        opaque.addCylinder(pWall, pWasherOut, 0.46, COL_STEEL, 16);
-        // 2. Threaded stainless eye-bolt shank (1/4" / M6)
-        opaque.addCylinder(pWasherOut, pShankEnd, 0.16, COL_STEEL, 12);
-        // 3. Closed Stainless Eye-Ring (torus built from 14 segments in the XY plane)
-        const segs = 14;
-        const ringPts = [];
+      function addRopeLoopOnPipe(center, axis, ringR, tubeR) {
+        // Snug 360° non-slip rope loop (Bowline / double wrap) tied directly from the cord around the PVC pipe!
+        // Loop ID (~pipe OD + 0.1") is strictly smaller than the PVC elbow/tee socket OD -> jams dead against the fitting lip!
+        const u = axis === 'x' ? [0, 1, 0] : [1, 0, 0];
+        const v = [0, 0, 1];
+        const segs = 18;
+        const pts = [];
         for (let k = 0; k < segs; k++) {
           const ang = (k / segs) * Math.PI * 2;
           const ca = Math.cos(ang), sa = Math.sin(ang);
-          ringPts.push([
-            pRingCenter[0] + inDir[0] * ringR * ca + perpXY[0] * ringR * sa,
-            pRingCenter[1] + inDir[1] * ringR * ca + perpXY[1] * ringR * sa,
-            pRingCenter[2]
+          pts.push([
+            center[0] + u[0] * ringR * ca + v[0] * ringR * sa,
+            center[1] + u[1] * ringR * ca + v[1] * ringR * sa,
+            center[2] + u[2] * ringR * ca + v[2] * ringR * sa
           ]);
         }
         for (let k = 0; k < segs; k++) {
-          opaque.addCylinder(ringPts[k], ringPts[(k + 1) % segs], 0.15, COL_STEEL, 8, false);
+          opaque.addCylinder(pts[k], pts[(k + 1) % segs], tubeR, COL_KNOT, 8, false);
         }
-        // Exact tie point on the inward apex of the closed stainless O-ring
-        const tiePt = V3.add(pRingCenter, V3.scale(inDir, ringR));
-        opaque.addSphere(tiePt, 0.34, COL_KNOT, 7, 10);
-        return tiePt;
+      }
+      function addTwinRopeLoopLock(pLoopA, pLoopB, sx, sy) {
+        // Rope-only kinematic lock: Loop A snug around horizontal bar + Loop B snug around vertical post,
+        // linked tautly by diagonal bridge cord -> a^2 + b^2 = L^2 against both fitting socket lips (ZERO metal, ZERO drill, ZERO slip!)
+        const ringR = rPipe + 0.12;
+        const tubeR = 0.17;
+        addRopeLoopOnPipe(pLoopA, 'x', ringR, tubeR);
+        addRopeLoopOnPipe(pLoopB, 'y', ringR, tubeR);
+
+        const tieA = [pLoopA[0], pLoopA[1] - sy * ringR, pLoopA[2]];
+        const tieB = [pLoopB[0] - sx * ringR, pLoopB[1], pLoopB[2]];
+
+        // Taut diagonal rope bridge tying Loop A <-> Loop B
+        opaque.addCylinder(tieA, tieB, 0.22, COL_KNOT, 10);
+        opaque.addSphere(tieA, 0.34, COL_KNOT, 7, 10);
+        opaque.addSphere(tieB, 0.34, COL_KNOT, 7, 10);
+        return { tieA, tieB };
       }
       function addCornerCord(pBoreExit, tiePt) {
-        // Continuous through-cord exits the hollow pipe bore straight into the closed stainless steel eye-ring!
         opaque.addCylinder(pBoreExit, tiePt, 0.22, COL_CORD, 10);
       }
 
@@ -739,26 +749,29 @@
         addExactModules([xRodR, scrCenterY - rodHalfV, 0], [xRodR, scrCenterY + rodHalfV, 0], lay.rodVN, [ 0.55, 0, 0.4], true, [-Math.min(1.5, phys.sideRodBow), 0, 0]);
         inv.rodPipes += lay.rodHN * 2 + lay.rodVN * 2;
 
-        // EXACTLY 8 CORNER TENSION CORDS (4 continuous through-cords exiting the 8 open PVC rod bores!)
-        // BOTH cords at each corner wrap directly around the 90° Elbow / Tee crotch (positive zero-slip lock, d = 0)!
-        // ZERO straight-pipe sliding knots! ZERO center cords!
+        // EXACTLY 8 CORNER TENSION CORDS + 8 FREE SLIP-RINGS (2 per corner, locked together by 4 diagonal bridge cords!)
+        // Zero drilling! Zero X/Y sliding! Zero +/-Z roll-off!
+        const topEx = [0, 1.1*ex*9.5, 0], botEx = [0, -0.3*ex*9.5, 0];
         const rTEx = [0, 0.55*ex*9.5, 0.4*ex*9.5], rBEx = [0, -0.55*ex*9.5, 0.4*ex*9.5];
         for (const sx of [-1, 1]) {
+          const sideEx = [sx*ex*9.5, 0.4*ex*9.5, 0];
           const rVEx = [sx*0.55*ex*9.5, 0, 0.4*ex*9.5];
           const xRodV = sx === -1 ? xRodL : xRodR;
           for (const sy of [-1, 1]) {
             const yRodH = sy === 1 ? yRodTop : yRodBot;
             const yOut = sy === 1 ? yTopBar : yBotBar;
+            const oHEx = sy === 1 ? topEx : botEx;
             const rHEx = sy === 1 ? rTEx : rBEx;
-            // Corner fitting position (follows elbow/tee explode offset!)
-            const fitEx = sy === 1 ? [sx, 1, 0] : [sx, -0.2, 0];
-            const cornerPos = V3.add([sx * sHalfW, yOut, 0], V3.scale(fitEx, ex * 11));
-            const eyeTiePt = addCornerEyeBolt(cornerPos, sx, sy);
 
-            // Cord 1: Exits hollow bore of horizontal rod end -> tied into closed stainless eye-bolt ring
-            addCornerCord(V3.add([sx * rodHalfH, yRodH, 0], rHEx), eyeTiePt);
-            // Cord 2: Exits hollow bore of vertical rod end -> tied into closed stainless eye-bolt ring
-            addCornerCord(V3.add([xRodV, scrCenterY + sy * rodHalfV, 0], rVEx), eyeTiePt);
+            // Loop A snug against horizontal elbow/tee lip; Loop B snug against vertical elbow/tee lip (pure rope — zero metal!)
+            const pLoopA = V3.add([sx * (sHalfW - phys.dAnchor), yOut, 0], oHEx);
+            const pLoopB = V3.add([sx * sHalfW, yOut - sy * phys.dAnchor, 0], sideEx);
+            const { tieA, tieB } = addTwinRopeLoopLock(pLoopA, pLoopB, sx, sy);
+
+            // Cord 1: Exits hollow bore of horizontal cloth rod -> tied cleanly to locked Loop A
+            addCornerCord(V3.add([sx * rodHalfH, yRodH, 0], rHEx), tieA);
+            // Cord 2: Exits hollow bore of vertical cloth rod -> tied cleanly to locked Loop B
+            addCornerCord(V3.add([xRodV, scrCenterY + sy * rodHalfV, 0], rVEx), tieB);
           }
         }
 
@@ -880,7 +893,7 @@
       const botDir = phys.botRodDeflUp >= 0.01 ? '↑' : (phys.botRodDeflUp <= -0.01 ? '↓' : 'flat');
       document.getElementById('mBotRodSag').textContent = botDir === 'flat' ? `0.00" (flat)` : `${Math.abs(phys.botRodDeflUp).toFixed(2)}" ${botDir}`;
       document.getElementById('mSideRodBow').textContent = `${phys.sideRodBow.toFixed(2)}" in`;
-      document.getElementById('mCordTens').textContent = `${phys.T_topCord.toFixed(1)} lb / cord`;
+      document.getElementById('mCordTens').textContent = `${phys.T_topCord.toFixed(1)} / ${phys.T_ringLock.toFixed(1)} lb`;
       document.getElementById('mTipWind').textContent = `${phys.tipAngleScrDeg.toFixed(1)}° · ${phys.maxWindMph.toFixed(1)} mph`;
 
       const badge = document.getElementById('sagBadge'), alertBox = document.getElementById('structAlert');
@@ -898,7 +911,7 @@
         alertBox.innerHTML = `<strong>Top Cloth Rod (${phys.topRodSag.toFixed(2)}" ↓):</strong> Tied at the 4 corner fittings across ${rodLen(lay.rodHN,L).toFixed(0)}", ${spec.label} bends under gravity + ${state.clothPullLb.toFixed(1)} lb pull. Use <strong>1-1/4" or 1-1/2" PVC</strong> (or pin couplings). <em>Through-bore cords keep couplings compressed!</em>`;
       } else {
         badge.textContent = 'Physics Verified';
-        alertBox.innerHTML = `<strong>3D Zero-Slip Stainless Eye-Bolt Anchors (d = 0):</strong> 4 × <code>M6 (1/4")</code> closed eye-bolts mounted at 45° through the inner crotch of the 4 corner fittings (nut sits inside empty fitting cavity — zero pipe drilling, zero X/Y/Z roll-off). Outer sag <strong>${phys.outerTopSag.toFixed(2)}"</strong>, top rod <strong>${phys.topRodSag.toFixed(2)}"</strong>, bottom rod <strong>${Math.abs(phys.botRodDeflUp).toFixed(2)}"</strong>.`;
+        alertBox.innerHTML = `<strong>Rope-Only Twin-Loop Corner Lock (Zero Rings, Zero Drill, Zero Slip):</strong> Tie 2 snug non-slip rope loops (Bowline / Clove Hitch) right against the corner fitting lips (<code>a = b = ${phys.dAnchor.toFixed(1)}"</code>) and bridge them taut together (<code>a²+b²=L²</code>). Neither loop can slide away (blocked by opposite fitting lip) or roll off in ±Z. Bridge tension: <strong>${phys.T_ringLock.toFixed(1)} lb</strong>. Outer sag <strong>${phys.outerTopSag.toFixed(2)}"</strong>, top rod <strong>${phys.topRodSag.toFixed(2)}"</strong>.`;
       }
 
       const pcs10 = Math.floor(120 / L), s10 = Math.ceil(totalPipes / pcs10);
@@ -929,10 +942,7 @@
       if (state.steelCore && (state.mode === 'both' || state.mode === 'screen')) {
         addRow(spec.coreLabel + ' Core (Top Bar)', `${Math.round(scrW - 2)}"`, 1, '', 'color:#7ee787;');
       }
-      if (state.mode === 'both' || state.mode === 'screen') {
-        addRow('Corner Eye-Bolts + Washers + Locknuts', 'M6 (1/4") × 1" SS', 4, '', 'color:#cbd5e1;');
-      }
-      addRow('Continuous Through-Bore Cords', '4 cords = 8 corner ties', 4, '', 'color:#fbbf24;');
+      addRow('Nylon / Paracord (All Ties + Bridles)', '4 long + 4 corner bridles', 8, '', 'color:#fbbf24;');
       if (state.mode === 'both' || state.mode === 'projector') {
         addRow('Free-Size Tabletop Board', `Any ≥ ${Math.round(prjSpan)}" sq`, 1, '', 'color:#d2a87a;');
       }
