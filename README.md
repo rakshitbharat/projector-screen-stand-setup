@@ -7,10 +7,10 @@ Zero-dependency interactive **WebGL 1.0 3D CAD, Statics & Inventory Studio** for
 ## Engineering & Physics Architecture
 
 - **100% Single-SKU White PVC (`18.0"` Cut Length)**: Every pipe in the kit — outer screen frame, stackable bottom legs, feet, projector stand, and all 4 inner cloth-sleeve rods — uses the exact same PVC diameter (`1-1/4" Sch 40` recommended; `1"` and `1-1/2"` selectable) cut to `18.0"`.
-- **Exact 8-Corner Through-Bore Tension System (Zero Center Thread)**:
-  - **4 continuous nylon/paracord cords** pass straight **through the hollow inner bore** of the 4 cloth-sleeve PVC rods, emerging at all **8 open rod ends** and tying tight to the outer frame right next to the 4 corner fittings (`d ≈ 2.1"`).
+- **Exact 8-Corner Zero-Slip Through-Bore Tension System (Zero Center Thread)**:
+  - **4 continuous nylon/paracord cords** pass straight **through the hollow inner bore** of the 4 cloth-sleeve PVC rods, emerging at all **8 open rod ends**.
+  - **Positive Corner-Fitting Lock (Zero Slip on Smooth PVC)**: Wrapping a cord around a straight smooth PVC pipe slips immediately because $\cot\theta \approx 0.90 \gg \mu_s \approx 0.20$. Instead, both cords at each corner wrap diagonally over the **outer back of the 90° Corner Elbow (top) or Tee crotch (bottom)**, mechanically trapping the wrap between the perpendicular pipe branches (zero slip even at $\mu_s = 0$, zero drilling, zero extra hardware, and bending moment arm $d = 0$ on the outer bars).
   - Running the cord through the hollow bore keeps dry-fit inner-rod couplings in **axial compression** so elastic tension cannot pull the unglued pipe sections apart.
-  - Anchoring next to the 4 corner fittings minimizes the bending moment arm $M = P \cdot d$ on the outer top bar (Roark Case 1c symmetric point loads).
 - **First-Principles Statics (ASTM D1785 / D2466 + Roark)**:
   - **Outer Top Bar**: Self-weight $\frac{5wL^4}{384EI}$ + symmetric corner point loads $\frac{Pd(3L^2-4d^2)}{24EI}$ × P-Delta compression magnification $\frac{1}{1 - N_c / P_{\text{cr}}}$.
   - **Top Inner Rod**: Pin-pin beam under PVC self-weight + cloth weight + downward elastic stretch, stiffened by through-cord axial tension $\frac{1}{1 + N_t / P_{\text{cr,rod}}}$.
