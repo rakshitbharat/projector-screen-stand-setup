@@ -1,5 +1,7 @@
 # 110" Modular Single-Cut PVC Screen & Projector Stand — 3D Engineering Studio
 
+**Live 3D Studio (GitHub Pages):** https://rakshitbharat.github.io/projector-screen-stand-setup/
+
 Zero-dependency interactive **WebGL 1.0 3D CAD & Inventory Studio** for building a freestanding, height-adjustable **110" (16:9) dual-projection (Front / Rear) PVC screen frame** and matching **braced PVC projector floor stand** using **one single universal PVC pipe size and cut length (`18.0"` / `1.5 ft`)**.
 
 ## Key Engineering Features
