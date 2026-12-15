@@ -349,10 +349,9 @@
       </div>
 
       <div class="vp-legend">
-        <span><span class="dot" style="background:#f3f6fa;"></span>Universal PVC Pipes</span>
-        <span><span class="dot" style="background:#38bdf8;"></span>4 Sleeve Rods (Same Cut)</span>
-        <span><span class="dot" style="background:#e3a857;"></span>Couplings</span>
-        <span><span class="dot" style="background:#f59e0b;"></span>8 Corner Threads</span>
+        <span><span class="dot" style="background:#f5f7fa;border:1px solid #6e7681;"></span>All White PVC Pipes (Same 1 SKU — Frame, Stand &amp; Cloth Rods)</span>
+        <span><span class="dot" style="background:#dce2ea;"></span>White PVC Elbows / Tees / Couplings</span>
+        <span><span class="dot" style="background:#f59e0b;"></span>8 Corner Tension Threads</span>
         <span><span class="dot" style="background:#8f6b47;"></span>Free-Size Tabletop</span>
       </div>
 
@@ -527,10 +526,10 @@
       gl.drawArrays(mode, 0, m.count);
     }
 
-    const COL_PIPE    = [0.95, 0.96, 0.98, 1.0];
-    const COL_FITTING = [0.66, 0.76, 0.86, 1.0];
-    const COL_COUPLE  = [0.89, 0.66, 0.34, 1.0];
-    const COL_ROD     = [0.24, 0.74, 0.97, 1.0];
+    const COL_PIPE    = [0.96, 0.97, 0.99, 1.0];
+    const COL_FITTING = [0.85, 0.88, 0.92, 1.0];
+    const COL_COUPLE  = [0.82, 0.86, 0.90, 1.0];
+    const COL_ROD     = [0.96, 0.97, 0.99, 1.0]; // Exact same white PVC pipe material as outer frame & stand!
     const COL_CORD    = [0.96, 0.62, 0.08, 1.0];
     const COL_KNOT    = [0.99, 0.78, 0.22, 1.0];
     const COL_WOOD    = [0.56, 0.42, 0.28, 1.0];
@@ -923,7 +922,7 @@
       addRow('Screen Outrigger Foot Pipes', cutLbl, inv.scrFootPipes);
       addRow('Projector Stand Pipes', cutLbl, inv.prjPipes);
       if (state.sameDiaRod) {
-        addRow('4 Inner Cloth-Sleeve Rods', cutLbl, inv.rodPipes, '', 'color:#38bdf8;');
+        addRow('4 Inner Cloth-Sleeve Rods', cutLbl, inv.rodPipes);
       }
       addRow(`TOTAL ${spec.label} Pipes (${sticksStruct10ft}×10' sticks)`, `${L}" each`, structPipes, 'subtotal');
 
@@ -936,7 +935,7 @@
       addRow('PVC Tees (Screen Frame + Feet)', spec.label, inv.tee, '', 'color:#9eb3c9;');
       addRow('3-Way Corner Elbows (Proj Stand)', spec.label, inv.corner3Way, '', 'color:#9eb3c9;');
       addRow('4-Way Side Tees (Tall Proj Mid)', spec.label, inv.side4Way, '', 'color:#9eb3c9;');
-      addRow('All PVC Couplings (Frame+Legs+Rods)', spec.label, inv.coupling, '', 'color:#e3a857;');
+      addRow('All PVC Couplings (Frame+Legs+Rods)', spec.label, inv.coupling, '', 'color:#c9d1d9;');
       addRow('PVC End Caps (Ballast Feet)', spec.label, inv.cap, '', 'color:#9eb3c9;');
       if (state.steelCore && (state.mode === 'both' || state.mode === 'screen')) {
         addRow(spec.coreLabel + ' Anti-Sag Core', `${Math.round(scrW-2)}" (top+bot)`, 2, '', 'color:#7ee787;');
