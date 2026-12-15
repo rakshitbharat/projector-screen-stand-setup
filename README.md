@@ -1,47 +1,49 @@
-# 110" Modular Single-Cut PVC Screen & Projector Stand — 3D Engineering Studio
+# 110" Modular Single-Cut PVC Screen & Projector Stand — 3D Physics & Inventory Studio
 
 **Live 3D Studio (GitHub Pages):** https://rakshitbharat.github.io/projector-screen-stand-setup/
 
-Zero-dependency interactive **WebGL 1.0 3D CAD & Inventory Studio** for building a freestanding, height-adjustable **110" (16:9) dual-projection (Front / Rear) PVC screen frame** and matching **braced PVC projector floor stand** using **one single universal PVC pipe size and cut length (`18.0"` / `1.5 ft`)**.
+Zero-dependency interactive **WebGL 1.0 3D CAD, Statics & Inventory Studio** for building a freestanding, height-adjustable **110" (16:9) dual-projection (Front / Rear) PVC screen frame** and matching **braced PVC projector floor stand** using **100% single-SKU white PVC pipe (`18.0"` / `1.5 ft` universal cut length)**.
 
-## Key Engineering Features
+## Engineering & Physics Architecture
 
-- **100% Single-SKU Modular Pipe Architecture**: Every structural pipe — outer screen frame, adjustable screen legs, outrigger feet, projector stand, and all 4 inner cloth-sleeve rods — is cut to **`18.0"` (`1.5 ft`)** using the exact same PVC diameter (`1-1/4" Sch 40` recommended; `1"` and `1-1/2"` selectable).
-- **Clear-Span Front & Rear Projection**: Zero center vertical rod behind the screen, enabling shadow-free **Rear Projection** through translucent white stretchable cloth as well as **Front Projection**.
-- **4-Rod Sleeve & 8-Corner Tension System**: Translucent white stretchable cloth (`95.9" × 53.9"` viewable) with 4 sewn border pocket sleeves, 4 full-size inner PVC rods (`5 × 18"` horizontal, `3 × 18"` vertical), and 8 knotted corner tension cords (+2 optional center top/bottom tie loops).
-- **Stackable Height Extensions**: Add or remove `18.0"` bottom pipe modules on both stands interactively (`+2 pipes / +2 couplings` per screen stage; `+4 pipes / +4 couplings` per projector leg stage).
-- **Free-Size Tabletop**: Supports any wooden/acrylic tabletop board ≥ `20" × 20"` resting directly on the projector stand's top perimeter frame.
-- **Live Euler-Bernoulli Deflection & Exact BOM**: Calculates real-time clear-span beam sag, fitting socket-stop dimensions, required `10-ft` / `6-m` PVC sticks, and exact cloth sleeve flat widths (accounting for coupling OD).
+- **100% Single-SKU White PVC (`18.0"` Cut Length)**: Every pipe in the kit — outer screen frame, stackable bottom legs, feet, projector stand, and all 4 inner cloth-sleeve rods — uses the exact same PVC diameter (`1-1/4" Sch 40` recommended; `1"` and `1-1/2"` selectable) cut to `18.0"`.
+- **Exact 8-Corner Through-Bore Tension System (Zero Center Thread)**:
+  - **4 continuous nylon/paracord cords** pass straight **through the hollow inner bore** of the 4 cloth-sleeve PVC rods, emerging at all **8 open rod ends** and tying tight to the outer frame right next to the 4 corner fittings (`d ≈ 2.1"`).
+  - Running the cord through the hollow bore keeps dry-fit inner-rod couplings in **axial compression** so elastic tension cannot pull the unglued pipe sections apart.
+  - Anchoring next to the 4 corner fittings minimizes the bending moment arm $M = P \cdot d$ on the outer top bar (Roark Case 1c symmetric point loads).
+- **First-Principles Statics (ASTM D1785 / D2466 + Roark)**:
+  - **Outer Top Bar**: Self-weight $\frac{5wL^4}{384EI}$ + symmetric corner point loads $\frac{Pd(3L^2-4d^2)}{24EI}$ × P-Delta compression magnification $\frac{1}{1 - N_c / P_{\text{cr}}}$.
+  - **Top Inner Rod**: Pin-pin beam under PVC self-weight + cloth weight + downward elastic stretch, stiffened by through-cord axial tension $\frac{1}{1 + N_t / P_{\text{cr,rod}}}$.
+  - **Bottom Inner Rod**: Gravity downward ($w_{\text{pipe}}$) opposes cloth elastic pull upward ($q_y$), naturally balancing near zero deflection at moderate tension.
+  - **Overturning & Wind Limit**: Exact weighted Center of Mass $y_{\text{CG}}$, static tipping angle $\arctan(b / y_{\text{CG}})$, dry sand ballast inside the 4 capped floor feet (`+6.2 lb`), and max safe breeze limit (`mph`) for the `35.9 sq ft` cloth sail.
+- **Stackable Bottom Height Extensions**: Add or remove `18.0"` leg stages on both stands (`+2 pipes / +2 couplings` per screen stage; `+4 pipes / +4 couplings` per projector leg stage).
+- **Free-Size Tabletop**: Any board ≥ `20" × 20"` rests cleanly on the projector stand's top perimeter frame.
 
 ## Quick Start
-
-No build step or external dependencies required — `index.html` is a standalone pure WebGL + HTML5 Canvas application.
 
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8765/index.html` in any browser.
+Open `http://127.0.0.1:8765/index.html` or use the live GitHub Pages deployment above.
 
-## Default 1-SKU Shopping List (`1-1/4" Sch 40` White PVC — ALL Pipes Cut to `18.0"`)
-
-*Default setup: 110" screen with 1 bottom leg stage (`95.5"` / `8.0 ft` total height) + 2-stage projector stand (`39.2"` top, lens `~43"`).*
+## Default 1-SKU Shopping List (`1-1/4" Sch 40` White PVC — ALL Pipes `18.0"`)
 
 | Item | Spec | Qty | Breakdown |
 |---|---|---:|---|
-| **PVC Pipes (`18.0"` exact)** | `1-1/4" Sch 40` | **58** | `20` screen frame + `2` legs + `4` feet + `16` proj stand + `16` cloth rods |
+| **White PVC Pipes (`18.0"` exact)** | `1-1/4" Sch 40` | **58** | `20` screen frame + `2` legs + `4` feet + `16` proj stand + `16` cloth rods |
 | **Raw Sticks to Buy** | `10-ft (120")` or `6-m (236")` | **10 × 10'** or **5 × 6m** | `10×10'` → `60` pcs (`2` spares) · `5×6m` → `65` pcs (`7` spares) |
-| **PVC Couplings** | `1-1/4" Sch 40` | **32** | `16` screen frame + `4` proj legs + `12` cloth rods |
+| **White PVC Couplings** | `1-1/4" Sch 40` | **32** | `16` screen frame + `4` proj legs + `12` cloth rods |
 | **90° PVC Elbows** | `1-1/4" Sch 40` | **2** | Screen top corners |
 | **PVC Tees** | `1-1/4" Sch 40` | **4** | Screen bottom-frame joints + floor feet |
 | **3-Way Corner Elbows** | `1-1/4" Sch 40` | **8** | Projector stand top & bottom corners |
-| **PVC End Caps** | `1-1/4" Sch 40` | **4** | Screen outrigger feet (fill with dry sand for ballast) |
-| **Anti-Sag Steel Core** *(optional)* | `1"` EMT Conduit (`109"`) | **2** | Slips inside top & bottom outer bars (keeps sag to `0.22"`) |
-| **Tension Cords** | Nylon / Paracord | **8** *(+2 mid loops)* | 8 corner knots (+2 center top/bottom loops) |
+| **PVC End Caps** | `1-1/4" Sch 40` | **4** | Cap the 4 screen feet (fill with dry sand for `+6.2 lb` ballast) |
+| **Anti-Sag Steel Core** *(optional)* | `1"` EMT Conduit (`109"`) | **1** | Slips inside the outer top bar (`0.15"` sag vs `1.6+"` bare dry-fit) |
+| **Continuous Through-Bore Cords** | Nylon / Paracord | **4 cords** | Passes through hollow bore of each cloth rod → **8 corner knots** |
 | **Tabletop Board** | Free Size (≥ `20" × 20"`) | **1** | Rests on top of the `20" × 20"` projector frame |
 
 ### Cloth Sleeve Tailoring Spec (Coupling Clearance)
 
 - **`1-1/4" Sch 40` PVC** (`coupling OD = 2.05"`): stitch sleeves to **`3.75"` (`9.5 cm`) flat width**
 - **`1" Sch 40` PVC** (`coupling OD = 1.66"`): stitch sleeves to **`3.15"` (`8.0 cm`) flat width**
-- Stop each border sleeve **`2.5"` short of all 4 corners** (notched corners) so the horizontal and vertical PVC rods clear each other with exposed ends for knotting.
+- Stop each border sleeve **`2.5"` short of all 4 corners** (notched corners) so the horizontal and vertical PVC rods clear each other with exposed hollow bores for the through-cords.

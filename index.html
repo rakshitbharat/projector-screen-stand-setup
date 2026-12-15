@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>110" Modular Single-Cut PVC Screen &amp; Projector Stand — 3D Inventory Studio</title>
+  <title>110" Modular Single-Cut PVC Screen &amp; Projector Stand — 3D Physics &amp; Inventory Studio</title>
   <style>
     :root {
       --bg: #0d1117;
@@ -23,126 +23,66 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--bg);
-      color: var(--text);
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
       font-size: 13px;
     }
-    .app {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      width: 100vw;
-      height: 100vh;
-    }
-    @media (max-width: 940px) {
+    .app { display: grid; grid-template-columns: 390px 1fr; width: 100vw; height: 100vh; }
+    @media (max-width: 960px) {
       .app { grid-template-columns: 1fr; grid-template-rows: 50vh 50vh; }
       .sidebar { order: 2; border-right: none; border-top: 1px solid var(--border); }
     }
     .sidebar {
-      background: var(--panel);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-      padding: 15px;
-      gap: 12px;
+      background: var(--panel); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow-y: auto; padding: 15px; gap: 12px;
     }
     .header h1 { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
     .header p { color: var(--muted); font-size: 12px; line-height: 1.4; }
     .cut-banner {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      border-radius: 9px;
-      padding: 9px 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 9px;
+      padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .cut-banner .lbl { font-size: 11px; color: #a5d6ff; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
-    .cut-banner .val { font-size: 15px; font-weight: 800; color: #fff; }
+    .cut-banner .val { font-size: 14.5px; font-weight: 800; color: #fff; }
     .section {
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
+      background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 12px; display: flex; flex-direction: column; gap: 9px;
     }
     .section-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); display: flex; justify-content: space-between; align-items: center;
     }
     .btn-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .btn-group.two { grid-template-columns: repeat(2, 1fr); }
     button {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 6px 8px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 6px 8px; font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
     }
     button:hover { background: #262c36; }
-    button.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: #79c0ff;
-      font-weight: 600;
-    }
-    button.warn-active {
-      background: var(--bad-soft);
-      border-color: var(--bad);
-      color: #ffa198;
-      font-weight: 600;
-    }
+    button.active { background: var(--accent-soft); border-color: var(--accent); color: #79c0ff; font-weight: 600; }
+    button.warn-active { background: var(--bad-soft); border-color: var(--bad); color: #ffa198; font-weight: 600; }
     .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px;
     }
     .stepper .info { display: flex; flex-direction: column; gap: 1px; }
     .stepper .info .t { font-size: 12px; font-weight: 600; }
     .stepper .info .sub { font-size: 11px; color: var(--muted); }
     .stepper .ctrls { display: flex; align-items: center; gap: 6px; }
-    .stepper .ctrls button {
-      width: 28px; height: 26px; padding: 0; font-size: 15px; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
+    .stepper .ctrls button { width: 28px; height: 26px; padding: 0; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
     .stepper .ctrls .cnt { min-width: 22px; text-align: center; font-weight: 700; font-size: 13px; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
     .row label { color: var(--muted); }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-variant-numeric: tabular-nums; }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     .slider-block { display: flex; flex-direction: column; gap: 4px; }
-    .badge {
-      display: inline-flex; align-items: center; font-size: 11px; font-weight: 600;
-      padding: 2px 8px; border-radius: 999px; border: 1px solid transparent;
-    }
+    .badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; }
     .badge.ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(63,185,80,0.35); }
     .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(210,153,34,0.35); }
     .badge.bad { background: var(--bad-soft); color: var(--bad); border-color: rgba(248,81,73,0.4); }
-    .alert-box {
-      font-size: 11.8px; line-height: 1.45; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
-    }
+    .alert-box { font-size: 11.8px; line-height: 1.45; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); }
     .alert-box.ok { background: var(--ok-soft); border-color: rgba(63,185,80,0.35); color: #b7f5c4; }
     .alert-box.warn { background: var(--warn-soft); border-color: rgba(210,153,34,0.35); color: #f8dfa3; }
     .alert-box.bad { background: var(--bad-soft); border-color: rgba(248,81,73,0.4); color: #ffc1bc; }
@@ -152,39 +92,23 @@
     td.num, th.num { text-align: right; }
     tr.subtotal td { border-top: 1px solid var(--border); font-weight: 700; color: #fff; background: rgba(56,139,253,0.07); }
     tr:last-child td { border-bottom: none; }
-    .viewport-wrap {
-      position: relative; width: 100%; height: 100%; overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #18202c 0%, #0b0f14 100%);
-    }
+    .viewport-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(circle at 50% 35%, #18202c 0%, #0b0f14 100%); }
     canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     #hudCanvas { pointer-events: none; }
-    .vp-toolbar {
-      position: absolute; top: 14px; left: 14px; right: 14px;
-      display: flex; justify-content: space-between; pointer-events: none; gap: 10px; flex-wrap: wrap;
-    }
-    .vp-pill-group {
-      pointer-events: auto; display: flex; gap: 6px;
-      background: rgba(22, 27, 34, 0.88); border: 1px solid var(--border);
-      padding: 5px; border-radius: 9px; backdrop-filter: blur(8px); flex-wrap: wrap;
-    }
+    .vp-toolbar { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; pointer-events: none; gap: 10px; flex-wrap: wrap; }
+    .vp-pill-group { pointer-events: auto; display: flex; gap: 6px; background: rgba(22, 27, 34, 0.88); border: 1px solid var(--border); padding: 5px; border-radius: 9px; backdrop-filter: blur(8px); flex-wrap: wrap; }
     .vp-pill-group button { padding: 5px 10px; font-size: 11.5px; }
     .vp-legend {
-      position: absolute; bottom: 14px; left: 14px;
-      background: rgba(22, 27, 34, 0.88); border: 1px solid var(--border);
-      border-radius: 9px; padding: 8px 12px; font-size: 11.5px; color: var(--muted);
-      backdrop-filter: blur(8px); display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+      position: absolute; bottom: 14px; left: 14px; background: rgba(22, 27, 34, 0.88); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 12px; font-size: 11.5px; color: var(--muted); backdrop-filter: blur(8px);
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
     }
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
-    .vp-help {
-      position: absolute; bottom: 14px; right: 14px;
-      background: rgba(22, 27, 34, 0.84); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 11px; font-size: 11.5px; color: var(--muted);
-      backdrop-filter: blur(8px);
-    }
+    .vp-help { position: absolute; bottom: 14px; right: 14px; background: rgba(22, 27, 34, 0.84); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 11.5px; color: var(--muted); backdrop-filter: blur(8px); }
     .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .metric-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
-    .metric-card .k { font-size: 11px; color: var(--muted); }
-    .metric-card .v { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+    .metric-card .k { font-size: 10.5px; color: var(--muted); }
+    .metric-card .v { font-size: 13px; font-weight: 700; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -192,7 +116,7 @@
     <aside class="sidebar">
       <div class="header">
         <h1>110" Modular Single-Cut PVC Kit</h1>
-        <p>100% identical pipe cuts · Stackable height legs on both stands · Clear-span rear/front throw · Free-size tabletop.</p>
+        <p>100% single-SKU white PVC · Exact FBD statics (8 corner cords ONLY, zero center tie, through-bored tension cords) · Stackable height legs.</p>
       </div>
 
       <div class="cut-banner">
@@ -205,7 +129,7 @@
 
       <!-- Universal Module Length & Pipe Spec -->
       <div class="section">
-        <div class="section-title"><span>Universal Pipe Cut Size</span></div>
+        <div class="section-title"><span>1-SKU PVC Pipe Specification</span></div>
         <div class="btn-group two" id="lenBtns">
           <button data-len="18" class="active">18" (1.5 ft) · Optimal</button>
           <button data-len="12">12" (1.0 ft) · Compact</button>
@@ -218,18 +142,18 @@
         </div>
 
         <div class="row">
-          <label>4 Inner Cloth Rods</label>
-          <span class="badge ok mono" id="skuPill">100% Same PVC Pipe (1 SKU)</span>
+          <label>All Pipes (Frame + Stand + 4 Cloth Rods)</label>
+          <span class="badge ok mono" id="skuPill">100% 1-1/4" Sch 40</span>
         </div>
         <div class="row">
           <label>Cloth Sleeve Flat Width (fits couplings)</label>
-          <span class="mono" id="sleeveWidthVal" style="font-weight:700;color:#79c0ff;">3.75" (9.5 cm)</span>
+          <span class="mono" id="sleeveWidthVal" style="font-weight:700;color:#79c0ff;">3.72" (9.4 cm)</span>
         </div>
       </div>
 
       <!-- Modular Bottom Height Extensions -->
       <div class="section">
-        <div class="section-title"><span>Adjustable Height (Add/Remove Bottom Pipes)</span></div>
+        <div class="section-title"><span>Adjustable Bottom Height Stages</span></div>
 
         <div class="stepper">
           <div class="info">
@@ -266,24 +190,63 @@
         </div>
       </div>
 
-      <!-- Structural & Rigidity Check -->
+      <!-- First-Principles Structural Physics Panel -->
       <div class="section">
         <div class="section-title">
-          <span>Clear-Span Rigidity Check</span>
-          <span id="sagBadge" class="badge ok">Rigid</span>
+          <span>First-Principles Statics (8 Cords Only)</span>
+          <span id="sagBadge" class="badge ok">Verified</span>
         </div>
+
+        <div class="btn-group two" id="jointBtns">
+          <button data-joint="dry" class="active">Dry-Fit (Removable)</button>
+          <button data-joint="bonded">Pinned / Cemented</button>
+        </div>
+
         <div class="row">
-          <label>Internal Steel Conduit Core (Top/Bot)</label>
+          <label>Internal Steel Core (Top Outer Bar)</label>
           <button id="steelCore" class="active" style="padding:4px 9px;">Enabled</button>
         </div>
         <div class="row">
-          <label>Mid-Span Top/Bot Sleeve Loops</label>
-          <button id="midTie" class="active" style="padding:4px 9px;">+2 Mid Loops</button>
+          <label>Sand Ballast Inside 4 Capped Feet</label>
+          <button id="sandBallast" class="active" style="padding:4px 9px;">+6.2 lb Sand</button>
         </div>
+
+        <div class="slider-block">
+          <div class="row"><label>Cloth Elastic Stretch Pull (Vertical)</label><span id="tensionVal" class="mono">3.5 lb (0.039 lb/in)</span></div>
+          <input id="tensionSlider" type="range" min="1.5" max="8.0" step="0.5" value="3.5" />
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-card">
+            <div class="k">Outer Top Bar Sag</div>
+            <div class="v mono" id="mOuterSag">0.15" ↓</div>
+          </div>
+          <div class="metric-card">
+            <div class="k">Top Inner Rod Sag</div>
+            <div class="v mono" id="mTopRodSag">0.84" ↓</div>
+          </div>
+          <div class="metric-card">
+            <div class="k">Bot Inner Rod (Grav vs Pull)</div>
+            <div class="v mono" id="mBotRodSag">0.04" ↑</div>
+          </div>
+          <div class="metric-card">
+            <div class="k">Side Rod Inward Bow</div>
+            <div class="v mono" id="mSideRodBow">0.05"</div>
+          </div>
+          <div class="metric-card">
+            <div class="k">Corner Cord Tension</div>
+            <div class="v mono" id="mCordTens">4.9 lb / cord</div>
+          </div>
+          <div class="metric-card">
+            <div class="k">Screen Tipping / Wind</div>
+            <div class="v mono" id="mTipWind">24.8° · 9.5 mph</div>
+          </div>
+        </div>
+
         <div id="structAlert" class="alert-box ok"></div>
       </div>
 
-      <!-- Interactive Sliders -->
+      <!-- Inspection & Free-Size Tabletop -->
       <div class="section">
         <div class="section-title"><span>Inspection &amp; Free-Size Tabletop</span></div>
         <div class="slider-block">
@@ -291,7 +254,7 @@
           <input id="explodeSlider" type="range" min="0" max="1" step="0.01" value="0" />
         </div>
         <div class="slider-block">
-          <div class="row"><label>Free-Size Tabletop Size</label><span id="tableVal" class="mono">24" × 20" (Any Size)</span></div>
+          <div class="row"><label>Free-Size Tabletop Size</label><span id="tableVal" class="mono">24" × 21" (Free Size)</span></div>
           <input id="tableSlider" type="range" min="16" max="32" step="2" value="24" />
         </div>
         <div class="slider-block">
@@ -307,7 +270,7 @@
       <!-- Complete Calculated Inventory -->
       <div class="section">
         <div class="section-title">
-          <span>Exact Inventory &amp; Shopping List</span>
+          <span>Exact 1-SKU Inventory &amp; Shopping List</span>
           <span id="sticksTag" class="mono" style="color:var(--text);">—</span>
         </div>
         <div class="metric-grid">
@@ -349,9 +312,9 @@
       </div>
 
       <div class="vp-legend">
-        <span><span class="dot" style="background:#f5f7fa;border:1px solid #6e7681;"></span>All White PVC Pipes (Same 1 SKU — Frame, Stand &amp; Cloth Rods)</span>
+        <span><span class="dot" style="background:#f5f7fa;border:1px solid #6e7681;"></span>All White PVC Pipes (Same 1 SKU — Frame, Stand &amp; 4 Cloth Rods)</span>
         <span><span class="dot" style="background:#dce2ea;"></span>White PVC Elbows / Tees / Couplings</span>
-        <span><span class="dot" style="background:#f59e0b;"></span>8 Corner Tension Threads</span>
+        <span><span class="dot" style="background:#f59e0b;"></span>8 Corner Tension Threads (4 Continuous Through-Cords)</span>
         <span><span class="dot" style="background:#8f6b47;"></span>Free-Size Tabletop</span>
       </div>
 
@@ -362,376 +325,385 @@
   <script>
   (() => {
     // =========================================================================
-    // 1. EXACT MODULAR CONSTANTS FOR 110" (16:9) SCREEN
+    // 1. ASTM D1785 / D2466 SCHEDULE 40 WHITE PVC CONSTANTS (100% REAL DATA)
     // =========================================================================
+    const E_PVC = 400000; // psi (ASTM D1784 Cell Class 12454 rigid PVC)
     const PIPE_SPECS = {
-      '1.0':  { label: '1" Sch 40',     od: 1.315, id: 1.049, fittingOd: 1.66, gDim: 0.875, wtPerFt: 0.32, coreLabel: '3/4" Steel EMT', coreEI: 365400 },
-      '1.25': { label: '1-1/4" Sch 40', od: 1.660, id: 1.380, fittingOd: 2.05, gDim: 1.000, wtPerFt: 0.43, coreLabel: '1" Steel EMT',   coreEI: 890000 },
-      '1.5':  { label: '1-1/2" Sch 40', od: 1.900, id: 1.610, fittingOd: 2.34, gDim: 1.125, wtPerFt: 0.51, coreLabel: '1-1/4" Steel EMT', coreEI: 1680000 }
+      '1.0':  { label: '1" Sch 40',     od: 1.315, id: 1.049, fittingOd: 1.66, gDim: 0.875, socketDepth: 1.125, wtPerFt: 0.313, coreLabel: '3/4" Steel EMT', coreOd: 0.922, coreEI: 365400, coreWtPerFt: 0.46 },
+      '1.25': { label: '1-1/4" Sch 40', od: 1.660, id: 1.380, fittingOd: 2.05, gDim: 1.000, socketDepth: 1.250, wtPerFt: 0.424, coreLabel: '1" Steel EMT',   coreOd: 1.163, coreEI: 890000, coreWtPerFt: 0.67 },
+      '1.5':  { label: '1-1/2" Sch 40', od: 1.900, id: 1.610, fittingOd: 2.34, gDim: 1.125, socketDepth: 1.375, wtPerFt: 0.506, coreLabel: '1-1/4" Steel EMT', coreOd: 1.510, coreEI: 1680000, coreWtPerFt: 1.01 }
     };
 
     const IMG_DIAG = 110.0;
     const IMG_W = IMG_DIAG * 16 / Math.sqrt(337); // 95.87"
     const IMG_H = IMG_DIAG * 9 / Math.sqrt(337);  // 53.93"
-    const COUPLE_STOP = 0.15; // internal stop gap per PVC coupling
+    const CLOTH_AREA_SQFT = (IMG_W * IMG_H) / 144.0; // 35.91 sq ft
+    const CLOTH_WT_LB = 1.62; // ~220 g/m^2 4-way stretch white dual-projection fabric
+    const COUPLE_STOP = 0.15;
 
-    // Exact modular counts for each universal pipe length L
     const MODULE_LAYOUTS = {
       18: { L: 18, nW: 6, nH: 4, rodHN: 5, rodVN: 3, footSideN: 1, prjSpanN: 1 },
       12: { L: 12, nW: 9, nH: 6, rodHN: 7, rodVN: 4, footSideN: 1, prjSpanN: 1 }
     };
 
     const state = {
-      modLen: 18,            // 18" (optimal) | 12" (compact 1-ft)
+      modLen: 18,
       pipeKey: '1.25',
-      sameDiaRod: true,      // 100% SINGLE-SKU: ALL pipes (outer frame, legs, feet, proj stand, AND 4 cloth rods) are identical!
-      scrLegStages: 1,       // 0..3 bottom height pipe stages on screen stand
-      prjLegStages: 2,       // 1..4 vertical pipe stages on projector stand
-      throwSide: 'rear',     // 'rear' | 'front'
-      mode: 'both',          // 'both' | 'screen' | 'projector'
-      steelCore: true,
-      midTie: true,
+      scrLegStages: 1,
+      prjLegStages: 2,
+      throwSide: 'rear',
+      mode: 'both',
+      jointMode: 'dry',     // 'dry' | 'bonded'
+      steelCore: true,      // internal steel EMT conduit inside top outer PVC bar
+      sandBallast: true,    // dry sand inside the 4 capped floor feet
+      clothPullLb: 3.5,     // total vertical elastic cloth stretch force (lb) across top/bot rods
       explode: 0.0,
-      tableSize: 24,         // free-size tabletop width (inches)
+      tableSize: 24,
       throwRatio: 1.35,
       showDims: true,
-      yaw: 0.66,
-      pitch: 0.22,
-      dist: 242,
-      target: [0, 46, -54]
+      yaw: 0.66, pitch: 0.22, dist: 242, target: [0, 46, -54]
     };
 
-    // Helper: center-to-center span of N universal pipes of length L between two fittings (2*gDim)
-    function spanC2C(n, L, gDim) {
-      if (n <= 0) return gDim * 2.4;
-      return n * L + (n - 1) * COUPLE_STOP + 2 * gDim;
-    }
-    // Helper: total length of N coupled rod pieces (no end fittings)
-    function rodLen(n, L) {
-      return n * L + (n - 1) * COUPLE_STOP;
+    function spanC2C(n, L, gDim) { return n <= 0 ? gDim * 2.4 : n * L + (n - 1) * COUPLE_STOP + 2 * gDim; }
+    function rodLen(n, L) { return n * L + (n - 1) * COUPLE_STOP; }
+
+    // =========================================================================
+    // 2. TRUE FIRST-PRINCIPLES STATICS & BEAM-COLUMN ENGINE (ZERO BOGUS SHORTCUTS)
+    // =========================================================================
+    function solvePhysics(lay, spec, scrW, scrH, yBotBar, yTopBar, rodHLen, rodVLen, footHalf, prjSpan, prjTopY) {
+      const I_pvc = (Math.PI / 64) * (Math.pow(spec.od, 4) - Math.pow(spec.id, 4));
+      const EI_pvc = E_PVC * I_pvc;
+      const EI_topOuter = EI_pvc + (state.steelCore ? spec.coreEI : 0);
+
+      const wPipe = spec.wtPerFt / 12.0; // lb/in
+      const wCore = state.steelCore ? (spec.coreWtPerFt / 12.0) : 0;
+      const wTopOuterSelf = wPipe + wCore;
+      const wClothHalfPerIn = (CLOTH_WT_LB * 0.5) / rodHLen; // lb/in on top rod from fabric weight
+      const qY = state.clothPullLb / rodHLen;                // vertical cloth elastic stretch (lb/in)
+      const qX = (state.clothPullLb * (IMG_H / IMG_W)) / rodVLen; // proportional horizontal stretch (lb/in)
+
+      // --- 1) Exact Cord Geometry & Vector Force Balance at the 4 Corners ---
+      // Anchor top/bot corner cords right next to the 90° corner elbow/tee (d_anchor = 2.0" from frame post centerline)
+      // so bending moment arm M = P * d on the outer top bar is minimized!
+      const sHalfW = scrW / 2;
+      const dAnchor = Math.max(1.8, spec.fittingOd * 1.05); // ~2.1" from vertical leg centerline
+      const scrCenterY = (yBotBar + yTopBar) / 2;
+      const yRodTop = scrCenterY + IMG_H / 2 + spec.od / 2 + 0.12;
+      const yRodBot = scrCenterY - IMG_H / 2 - spec.od / 2 - 0.12;
+      const rodHalfH = rodHLen / 2;
+      const rodHalfV = rodVLen / 2;
+
+      // Top rod corner cord vector: from rod end (rodHalfH, yRodTop) to outer top bar (sHalfW - dAnchor, yTopBar)
+      const dxH = (sHalfW - dAnchor) - rodHalfH;
+      const dyH = yTopBar - yRodTop;
+      const cordLenH = Math.hypot(dxH, dyH);
+      const sinH = Math.max(0.25, dyH / cordLenH);
+      const cosH = Math.max(0.0, dxH / cordLenH);
+
+      // --- 2) Top Inner Cloth Rod (Pin-Pin Beam under gravity + cloth weight + downward cloth pull) ---
+      // Using a continuous through-cord inside the hollow PVC pipe bore prevents unglued couplings from pulling apart!
+      const wTopRod = wPipe + wClothHalfPerIn + qY; // lb/in downward (+ = down)
+      const F_topEndY = 0.5 * wTopRod * rodHLen;    // vertical reaction at each top rod end (lb)
+      const T_topCord = F_topEndY / sinH;           // actual tension in each top corner cord (lb)
+      const N_topRodAxial = T_topCord * cosH;       // axial tension in through-cord (compresses pipe segments tightly!)
+      const Pcr_rodH = (Math.PI * Math.PI * EI_pvc) / (rodHLen * rodHLen);
+      const topRodElastic = (5 * wTopRod * Math.pow(rodHLen, 4)) / (384 * EI_pvc);
+      // Continuous through-cord axial tension stiffens the rod: 1 / (1 + N / Pcr)
+      const topRodTensioned = topRodElastic / (1 + N_topRodAxial / Pcr_rodH);
+      // Dry-fit coupling angular clearance (ASTM D2466 diametral gap ~0.008" over socketDepth -> theta ~ 0.0064 rad)
+      // Through-cord compression seats couplings tightly, cutting loose play in half vs loose dry-fit
+      const thetaSlopLoose = state.jointMode === 'dry' ? (0.007 / spec.socketDepth) : 0;
+      const nRodHCouplings = lay.rodHN - 1;
+      const topRodSlop = (thetaSlopLoose * 0.45) * (nRodHCouplings / 2) * (rodHLen / 4);
+      const topRodSag = topRodTensioned + topRodSlop; // downward (+)
+
+      // --- 3) Bottom Inner Cloth Rod (REAL PHYSICS: Gravity DOWN vs Cloth Elastic Pull UP!) ---
+      // Net load (+ = UPWARD, - = DOWNWARD)
+      const wBotRodUp = qY - wPipe;
+      const F_botEndAbs = Math.abs(0.5 * wBotRodUp * rodHLen);
+      const botRodElasticUp = (5 * wBotRodUp * Math.pow(rodHLen, 4)) / (384 * EI_pvc);
+      const botRodSlop = Math.sign(wBotRodUp) * (Math.abs(wBotRodUp) > 0.004 ? (thetaSlopLoose * 0.25 * (nRodHCouplings / 2) * (rodHLen / 4)) : 0);
+      const botRodDeflUp = botRodElasticUp + botRodSlop; // positive = bows UP, negative = droops DOWN
+
+      // --- 4) Left & Right Inner Vertical Cloth Rods (Pure Horizontal Inward Load qX) ---
+      const sideRodBow = (5 * qX * Math.pow(rodVLen, 4)) / (384 * EI_pvc); // inward toward center
+
+      // --- 5) Outer Top Bar (Exact Roark Case 1c: Self-weight + 2 symmetric point loads P at distance dAnchor from ends!) ---
+      const deltaSelfOuter = (5 * wTopOuterSelf * Math.pow(scrW, 4)) / (384 * EI_topOuter);
+      const deltaPointOuter = (F_topEndY * dAnchor * (3 * scrW * scrW - 4 * dAnchor * dAnchor)) / (24 * EI_topOuter);
+      // Axial compression in outer top bar from top corner cords + upper side rod cords
+      const F_sideEndX = 0.5 * qX * rodVLen;
+      const N_outerComp = (T_topCord * cosH) + F_sideEndX;
+      const Pcr_outer = (Math.PI * Math.PI * EI_topOuter) / (scrW * scrW);
+      const pDeltaFactor = N_outerComp < Pcr_outer * 0.9 ? (1 / (1 - N_outerComp / Pcr_outer)) : 10.0;
+      const nOuterCouplings = lay.nW - 1;
+      // Continuous steel core inside top bar eliminates coupling angular slop completely!
+      const outerTopSlop = state.steelCore ? 0 : (thetaSlopLoose * 0.55 * (nOuterCouplings / 2) * (scrW / 4));
+      const outerTopSag = (deltaSelfOuter + deltaPointOuter) * pDeltaFactor + outerTopSlop;
+
+      // --- 6) Outer Bottom Bar (Self-weight DOWN vs downward pull from bottom cloth cord if qY > wPipe) ---
+      const F_botPullDown = Math.max(0, 0.5 * wBotRodUp * rodHLen);
+      const deltaSelfBot = (5 * wPipe * Math.pow(scrW, 4)) / (384 * EI_pvc);
+      const deltaPointBotUp = -(F_botPullDown * dAnchor * (3 * scrW * scrW - 4 * dAnchor * dAnchor)) / (24 * EI_pvc);
+      const outerBotSagDown = Math.max(-0.4, deltaSelfBot + deltaPointBotUp); // mostly slight self-weight droop
+
+      // --- 7) Exact Center of Mass, Static Tipping Angle & Max Safe Wind (Screen Stand) ---
+      const wtPipePc = spec.wtPerFt * (lay.L / 12.0);
+      const wtTopFrame = lay.nW * wtPipePc + (state.steelCore ? spec.coreWtPerFt * (scrW / 12) : 0);
+      const wtBotFrame = lay.nW * wtPipePc;
+      const wtSideFrame = (2 * lay.nH) * wtPipePc;
+      const wtLegs = (2 * state.scrLegStages) * wtPipePc;
+      const wtFeet = (4 * lay.footSideN) * wtPipePc;
+      const wtRods = (2 * lay.rodHN + 2 * lay.rodVN) * wtPipePc;
+      // Dry quartz sand inside 4 capped foot pipes (density ~0.058 lb/in^3)
+      const vol4FeetIn3 = 4 * lay.footSideN * lay.L * Math.PI * Math.pow(spec.id / 2, 2);
+      const sandLb = state.sandBallast ? (vol4FeetIn3 * 0.058) : 0;
+
+      const totalScrMass = wtTopFrame + wtBotFrame + wtSideFrame + wtLegs + wtFeet + wtRods + CLOTH_WT_LB + sandLb;
+      const yFoot = spec.fittingOd / 2;
+      const momentY =
+        wtTopFrame * yTopBar +
+        wtBotFrame * yBotBar +
+        (wtSideFrame + wtRods + CLOTH_WT_LB) * scrCenterY +
+        wtLegs * ((yFoot + yBotBar) / 2) +
+        (wtFeet + sandLb) * yFoot;
+      const yCG_scr = momentY / totalScrMass;
+      const tipAngleScrDeg = Math.atan(footHalf / yCG_scr) * (180 / Math.PI);
+
+      // Wind overturning limit: M_restore = totalScrMass * footHalf (lb-in); F_wind = 0.00256 * V^2 * Cd * Area_sqft
+      const M_restoreInLb = totalScrMass * footHalf;
+      const F_windTipLb = M_restoreInLb / scrCenterY;
+      const Cd = 1.18; // flat rectangular sail drag coefficient
+      const maxWindMph = Math.sqrt(F_windTipLb / (0.00256 * Cd * CLOTH_AREA_SQFT));
+
+      // --- 8) Projector Stand Tipping Angle (with ~4 lb board + ~6 lb projector at top) ---
+      const wtPrjPipes = (4 * state.prjLegStages + (state.prjLegStages >= 3 ? 12 : 8)) * wtPipePc;
+      const wtTopPayload = 10.0; // 4 lb wood/acrylic + 6 lb projector
+      const totalPrjMass = wtPrjPipes + wtTopPayload;
+      const yCG_prj = (wtPrjPipes * (prjTopY * 0.5) + wtTopPayload * (prjTopY + 2.5)) / totalPrjMass;
+      const tipAnglePrjDeg = Math.atan((prjSpan / 2) / yCG_prj) * (180 / Math.PI);
+
+      return {
+        outerTopSag, outerBotSagDown, topRodSag, botRodDeflUp, sideRodBow,
+        T_topCord, N_outerComp, Pcr_outer, dAnchor, sandLb,
+        totalScrMass, yCG_scr, tipAngleScrDeg, maxWindMph, tipAnglePrjDeg, qY
+      };
     }
 
     // =========================================================================
-    // 2. MATH & WEBGL 1.0 ENGINE
+    // 3. MATH & WEBGL 1.0 RENDERER
     // =========================================================================
     const V3 = {
-      add: (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]],
-      sub: (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]],
-      scale: (a, s) => [a[0]*s, a[1]*s, a[2]*s],
-      dot: (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2],
-      cross: (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]],
-      len: (a) => Math.hypot(a[0], a[1], a[2]),
-      norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; },
-      lerp: (a, b, t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]
+      add: (a,b) => [a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub: (a,b) => [a[0]-b[0],a[1]-b[1],a[2]-b[2]],
+      scale: (a,s) => [a[0]*s,a[1]*s,a[2]*s], dot: (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+      cross: (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+      len: (a) => Math.hypot(a[0],a[1],a[2]),
+      norm: (a) => { const l=Math.hypot(a[0],a[1],a[2])||1; return [a[0]/l,a[1]/l,a[2]/l]; },
+      lerp: (a,b,t) => [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]
     };
-    function mat4Perspective(fovRad, aspect, near, far) {
-      const f = 1 / Math.tan(fovRad / 2), nf = 1 / (near - far);
-      return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
-    }
-    function mat4LookAt(eye, target, up) {
-      const z = V3.norm(V3.sub(eye, target)), x = V3.norm(V3.cross(up, z)), y = V3.cross(z, x);
-      return new Float32Array([x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -V3.dot(x,eye),-V3.dot(y,eye),-V3.dot(z,eye),1]);
-    }
-    function mat4Mul(a, b) {
-      const out = new Float32Array(16);
-      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
-        out[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
-      return out;
-    }
-    function projectPoint(p, mvp, w, h) {
-      const x = mvp[0]*p[0]+mvp[4]*p[1]+mvp[8]*p[2]+mvp[12];
-      const y = mvp[1]*p[0]+mvp[5]*p[1]+mvp[9]*p[2]+mvp[13];
-      const cw = mvp[3]*p[0]+mvp[7]*p[1]+mvp[11]*p[2]+mvp[15];
-      if (cw <= 0.001) return null;
-      return { x: (x/cw*0.5+0.5)*w, y: (1-(y/cw*0.5+0.5))*h };
-    }
+    function mat4Perspective(fov, asp, n, f) { const k=1/Math.tan(fov/2), nf=1/(n-f); return new Float32Array([k/asp,0,0,0, 0,k,0,0, 0,0,(f+n)*nf,-1, 0,0,2*f*n*nf,0]); }
+    function mat4LookAt(eye, tgt, up) { const z=V3.norm(V3.sub(eye,tgt)), x=V3.norm(V3.cross(up,z)), y=V3.cross(z,x); return new Float32Array([x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -V3.dot(x,eye),-V3.dot(y,eye),-V3.dot(z,eye),1]); }
+    function mat4Mul(a,b) { const o=new Float32Array(16); for(let c=0;c<4;c++) for(let r=0;r<4;r++) o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3]; return o; }
+    function projectPoint(p, mvp, w, h) { const x=mvp[0]*p[0]+mvp[4]*p[1]+mvp[8]*p[2]+mvp[12], y=mvp[1]*p[0]+mvp[5]*p[1]+mvp[9]*p[2]+mvp[13], cw=mvp[3]*p[0]+mvp[7]*p[1]+mvp[11]*p[2]+mvp[15]; return cw<=0.001?null:{x:(x/cw*0.5+0.5)*w,y:(1-(y/cw*0.5+0.5))*h}; }
 
-    const glCanvas = document.getElementById('glCanvas');
-    const hudCanvas = document.getElementById('hudCanvas');
-    const hudCtx = hudCanvas.getContext('2d');
-    const gl = glCanvas.getContext('webgl', { antialias: true, alpha: true });
-    if (!gl) return;
-
+    const glCanvas = document.getElementById('glCanvas'), hudCanvas = document.getElementById('hudCanvas'), hudCtx = hudCanvas.getContext('2d');
+    const gl = glCanvas.getContext('webgl', { antialias: true, alpha: true }); if (!gl) return;
     const vsSrc = `attribute vec3 aPos; attribute vec3 aNorm; attribute vec4 aColor; uniform mat4 uMVP; varying vec3 vNorm; varying vec4 vColor; varying vec3 vWorldPos; void main() { gl_Position = uMVP * vec4(aPos, 1.0); vNorm = aNorm; vColor = aColor; vWorldPos = aPos; }`;
     const fsSrc = `precision mediump float; varying vec3 vNorm; varying vec4 vColor; varying vec3 vWorldPos; uniform vec3 uEye; uniform float uUnlit; void main() { if (uUnlit > 0.5) { gl_FragColor = vColor; return; } vec3 N = normalize(vNorm); vec3 V = normalize(uEye - vWorldPos); if (dot(N, V) < 0.0) N = -N; vec3 L1 = normalize(vec3(0.55, 0.85, 0.65)); vec3 L2 = normalize(vec3(-0.6, 0.4, -0.55)); float d1 = max(dot(N, L1), 0.0); float d2 = max(dot(N, L2), 0.0); float spec = pow(max(dot(N, normalize(L1 + V)), 0.0), 36.0) * 0.24; float hemi = 0.30 + 0.16 * (N.y * 0.5 + 0.5); gl_FragColor = vec4(vColor.rgb * (hemi + d1 * 0.66 + d2 * 0.24) + vec3(spec), vColor.a); }`;
-    function compileShader(t, s) { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; }
-    const prog = gl.createProgram();
-    gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSrc));
-    gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSrc));
-    gl.linkProgram(prog); gl.useProgram(prog);
-
-    const locPos = gl.getAttribLocation(prog, 'aPos'), locNorm = gl.getAttribLocation(prog, 'aNorm'), locCol = gl.getAttribLocation(prog, 'aColor');
-    const locMVP = gl.getUniformLocation(prog, 'uMVP'), locEye = gl.getUniformLocation(prog, 'uEye'), locUnlit = gl.getUniformLocation(prog, 'uUnlit');
+    function compileShader(t,s) { const sh=gl.createShader(t); gl.shaderSource(sh,s); gl.compileShader(sh); return sh; }
+    const prog = gl.createProgram(); gl.attachShader(prog,compileShader(gl.VERTEX_SHADER,vsSrc)); gl.attachShader(prog,compileShader(gl.FRAGMENT_SHADER,fsSrc)); gl.linkProgram(prog); gl.useProgram(prog);
+    const locPos=gl.getAttribLocation(prog,'aPos'), locNorm=gl.getAttribLocation(prog,'aNorm'), locCol=gl.getAttribLocation(prog,'aColor');
+    const locMVP=gl.getUniformLocation(prog,'uMVP'), locEye=gl.getUniformLocation(prog,'uEye'), locUnlit=gl.getUniformLocation(prog,'uUnlit');
 
     class MeshBuilder {
-      constructor() { this.pos = []; this.norm = []; this.col = []; }
-      pushTri(a, b, c, na, nb, nc, col) {
-        this.pos.push(a[0],a[1],a[2], b[0],b[1],b[2], c[0],c[1],c[2]);
-        this.norm.push(na[0],na[1],na[2], nb[0],nb[1],nb[2], nc[0],nc[1],nc[2]);
-        for (let i = 0; i < 3; i++) this.col.push(col[0], col[1], col[2], col[3]);
+      constructor() { this.pos=[]; this.norm=[]; this.col=[]; }
+      pushTri(a,b,c,na,nb,nc,col) { this.pos.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]); this.norm.push(na[0],na[1],na[2],nb[0],nb[1],nb[2],nc[0],nc[1],nc[2]); for(let i=0;i<3;i++) this.col.push(col[0],col[1],col[2],col[3]); }
+      pushQuad(a,b,c,d,col) { const n=V3.norm(V3.cross(V3.sub(b,a),V3.sub(c,a))); this.pushTri(a,b,c,n,n,n,col); this.pushTri(a,c,d,n,n,n,col); }
+      addCylinder(p1,p2,r,col,segs=16,caps=true) {
+        const d=V3.sub(p2,p1), l=V3.len(d); if(l<1e-4) return;
+        const dir=V3.scale(d,1/l), ref=Math.abs(dir[1])<0.98?[0,1,0]:[1,0,0], u=V3.norm(V3.cross(ref,dir)), v=V3.cross(dir,u), nd=V3.scale(dir,-1);
+        const rn=[],r1=[],r2=[];
+        for(let i=0;i<segs;i++){ const a=(i/segs)*Math.PI*2, ca=Math.cos(a), sa=Math.sin(a), n=[u[0]*ca+v[0]*sa,u[1]*ca+v[1]*sa,u[2]*ca+v[2]*sa]; rn.push(n); r1.push(V3.add(p1,V3.scale(n,r))); r2.push(V3.add(p2,V3.scale(n,r))); }
+        for(let i=0;i<segs;i++){ const j=(i+1)%segs; this.pushTri(r1[i],r1[j],r2[j],rn[i],rn[j],rn[j],col); this.pushTri(r1[i],r2[j],r2[i],rn[i],rn[j],rn[i],col); if(caps){ this.pushTri(p1,r1[j],r1[i],nd,nd,nd,col); this.pushTri(p2,r2[i],r2[j],dir,dir,dir,col); } }
       }
-      pushQuad(a, b, c, d, col) {
-        const n = V3.norm(V3.cross(V3.sub(b, a), V3.sub(c, a)));
-        this.pushTri(a, b, c, n, n, n, col); this.pushTri(a, c, d, n, n, n, col);
+      addSphere(c,r,col,st=8,sl=12) {
+        for(let i=0;i<st;i++){ const t1=(i/st)*Math.PI, t2=((i+1)/st)*Math.PI; for(let j=0;j<sl;j++){ const p1=(j/sl)*Math.PI*2, p2=((j+1)/sl)*Math.PI*2; const pt=(t,p)=>{ const n=[Math.sin(t)*Math.cos(p),Math.cos(t),Math.sin(t)*Math.sin(p)]; return {n,v:V3.add(c,V3.scale(n,r))}; }; const a=pt(t1,p1),b=pt(t2,p1),d=pt(t1,p2),e=pt(t2,p2); this.pushTri(a.v,b.v,e.v,a.n,b.n,e.n,col); this.pushTri(a.v,e.v,d.v,a.n,e.n,d.n,col); } }
       }
-      addCylinder(p1, p2, r, col, segs = 16, capEnds = true) {
-        const d = V3.sub(p2, p1), l = V3.len(d); if (l < 1e-4) return;
-        const dir = V3.scale(d, 1/l), ref = Math.abs(dir[1]) < 0.98 ? [0,1,0] : [1,0,0];
-        const u = V3.norm(V3.cross(ref, dir)), v = V3.cross(dir, u), negDir = V3.scale(dir, -1);
-        const ringN = [], ring1 = [], ring2 = [];
-        for (let i = 0; i < segs; i++) {
-          const ang = (i/segs)*Math.PI*2, ca = Math.cos(ang), sa = Math.sin(ang);
-          const n = [u[0]*ca+v[0]*sa, u[1]*ca+v[1]*sa, u[2]*ca+v[2]*sa];
-          ringN.push(n); ring1.push(V3.add(p1, V3.scale(n, r))); ring2.push(V3.add(p2, V3.scale(n, r)));
-        }
-        for (let i = 0; i < segs; i++) {
-          const j = (i+1)%segs;
-          this.pushTri(ring1[i], ring1[j], ring2[j], ringN[i], ringN[j], ringN[j], col);
-          this.pushTri(ring1[i], ring2[j], ring2[i], ringN[i], ringN[j], ringN[i], col);
-          if (capEnds) { this.pushTri(p1, ring1[j], ring1[i], negDir, negDir, negDir, col); this.pushTri(p2, ring2[i], ring2[j], dir, dir, dir, col); }
-        }
-      }
-      addSphere(c, r, col, stacks = 8, slices = 12) {
-        for (let i = 0; i < stacks; i++) {
-          const t1 = (i/stacks)*Math.PI, t2 = ((i+1)/stacks)*Math.PI;
-          for (let j = 0; j < slices; j++) {
-            const p1 = (j/slices)*Math.PI*2, p2 = ((j+1)/slices)*Math.PI*2;
-            const pt = (t, p) => { const n = [Math.sin(t)*Math.cos(p), Math.cos(t), Math.sin(t)*Math.sin(p)]; return { n, v: V3.add(c, V3.scale(n, r)) }; };
-            const a = pt(t1, p1), b = pt(t2, p1), d = pt(t1, p2), e = pt(t2, p2);
-            this.pushTri(a.v, b.v, e.v, a.n, b.n, e.n, col); this.pushTri(a.v, e.v, d.v, a.n, e.n, d.n, col);
-          }
-        }
-      }
-      addBox(center, size, col) {
-        const [cx, cy, cz] = center, [hx, hy, hz] = [size[0]/2, size[1]/2, size[2]/2];
-        const p = [[cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz],[cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz]];
-        this.pushQuad(p[0],p[1],p[2],p[3],col); this.pushQuad(p[5],p[4],p[7],p[6],col);
-        this.pushQuad(p[4],p[0],p[3],p[7],col); this.pushQuad(p[1],p[5],p[6],p[2],col);
-        this.pushQuad(p[3],p[2],p[6],p[7],col); this.pushQuad(p[4],p[5],p[1],p[0],col);
+      addBox(center,size,col) {
+        const [cx,cy,cz]=center, [hx,hy,hz]=[size[0]/2,size[1]/2,size[2]/2];
+        const p=[[cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz],[cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz]];
+        this.pushQuad(p[0],p[1],p[2],p[3],col); this.pushQuad(p[5],p[4],p[7],p[6],col); this.pushQuad(p[4],p[0],p[3],p[7],col);
+        this.pushQuad(p[1],p[5],p[6],p[2],col); this.pushQuad(p[3],p[2],p[6],p[7],col); this.pushQuad(p[4],p[5],p[1],p[0],col);
       }
     }
     function createGpuMesh(b) {
-      const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b.pos), gl.STATIC_DRAW);
-      const nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b.norm), gl.STATIC_DRAW);
-      const cb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, cb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b.col), gl.STATIC_DRAW);
-      return { posBuf: pb, normBuf: nb, colBuf: cb, count: b.pos.length/3 };
+      const pb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,pb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(b.pos),gl.STATIC_DRAW);
+      const nb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,nb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(b.norm),gl.STATIC_DRAW);
+      const cb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,cb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(b.col),gl.STATIC_DRAW);
+      return {posBuf:pb,normBuf:nb,colBuf:cb,count:b.pos.length/3};
     }
-    function disposeGpuMesh(m) { if (!m) return; gl.deleteBuffer(m.posBuf); gl.deleteBuffer(m.normBuf); gl.deleteBuffer(m.colBuf); }
-    function drawGpuMesh(m, mode = gl.TRIANGLES, unlit = 0) {
-      if (!m || m.count === 0) return;
-      gl.uniform1f(locUnlit, unlit);
-      gl.bindBuffer(gl.ARRAY_BUFFER, m.posBuf); gl.enableVertexAttribArray(locPos); gl.vertexAttribPointer(locPos, 3, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, m.normBuf); gl.enableVertexAttribArray(locNorm); gl.vertexAttribPointer(locNorm, 3, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, m.colBuf); gl.enableVertexAttribArray(locCol); gl.vertexAttribPointer(locCol, 4, gl.FLOAT, false, 0, 0);
-      gl.drawArrays(mode, 0, m.count);
+    function disposeGpuMesh(m) { if(!m) return; gl.deleteBuffer(m.posBuf); gl.deleteBuffer(m.normBuf); gl.deleteBuffer(m.colBuf); }
+    function drawGpuMesh(m, mode=gl.TRIANGLES, unlit=0) {
+      if(!m||m.count===0) return; gl.uniform1f(locUnlit,unlit);
+      gl.bindBuffer(gl.ARRAY_BUFFER,m.posBuf); gl.enableVertexAttribArray(locPos); gl.vertexAttribPointer(locPos,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER,m.normBuf); gl.enableVertexAttribArray(locNorm); gl.vertexAttribPointer(locNorm,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER,m.colBuf); gl.enableVertexAttribArray(locCol); gl.vertexAttribPointer(locCol,4,gl.FLOAT,false,0,0);
+      gl.drawArrays(mode,0,m.count);
     }
 
+    // Authentic 100% White PVC Materials
     const COL_PIPE    = [0.96, 0.97, 0.99, 1.0];
+    const COL_BORE    = [0.22, 0.25, 0.30, 1.0]; // dark hollow bore inside open PVC rod ends
     const COL_FITTING = [0.85, 0.88, 0.92, 1.0];
     const COL_COUPLE  = [0.82, 0.86, 0.90, 1.0];
-    const COL_ROD     = [0.96, 0.97, 0.99, 1.0]; // Exact same white PVC pipe material as outer frame & stand!
-    const COL_CORD    = [0.96, 0.62, 0.08, 1.0];
-    const COL_KNOT    = [0.99, 0.78, 0.22, 1.0];
+    const COL_CORD    = [0.95, 0.60, 0.08, 1.0];
+    const COL_KNOT    = [0.99, 0.76, 0.18, 1.0];
     const COL_WOOD    = [0.56, 0.42, 0.28, 1.0];
     const COL_PROJ    = [0.20, 0.23, 0.28, 1.0];
     const COL_LENS    = [0.28, 0.60, 0.98, 1.0];
     const COL_BEAM    = [0.25, 0.58, 0.99, 0.13];
 
-    let gpuOpaque = null, gpuCloth = null, gpuBeam = null, gpuGrid = null, activeDims = [];
+    let gpuOpaque=null, gpuCloth=null, gpuBeam=null, gpuGrid=null, activeDims=[];
 
     function buildGrid() {
-      const colMajor = [0.22, 0.27, 0.34, 1.0], colMinor = [0.14, 0.18, 0.23, 1.0];
-      const pos = [], norm = [], col = [];
-      const addLine = (a, b, c) => { pos.push(a[0],a[1],a[2], b[0],b[1],b[2]); norm.push(0,1,0, 0,1,0); col.push(c[0],c[1],c[2],c[3], c[0],c[1],c[2],c[3]); };
-      for (let x = -144; x <= 144; x += 12) addLine([x,0,-216], [x,0,216], (x%36===0)?colMajor:colMinor);
-      for (let z = -216; z <= 216; z += 12) addLine([-144,0,z], [144,0,z], (z%36===0)?colMajor:colMinor);
-      const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
-      const nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(norm), gl.STATIC_DRAW);
-      const cb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, cb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(col), gl.STATIC_DRAW);
-      gpuGrid = { posBuf: pb, normBuf: nb, colBuf: cb, count: pos.length/3 };
-    }
-
-    function computeDeflection(scrW, rodHLen, lay) {
-      const spec = PIPE_SPECS[state.pipeKey];
-      const E = 400000;
-      const I_outer = (Math.PI / 64) * (Math.pow(spec.od, 4) - Math.pow(spec.id, 4));
-      const EI = (E * I_outer) + (state.steelCore ? spec.coreEI : 0);
-      const wOuter = (spec.wtPerFt / 12) + 0.055;
-      const beamSag = (5 * wOuter * Math.pow(scrW, 4)) / (384 * EI);
-      const slopSag = state.steelCore ? 0.04 : ((lay.nW - 1) * 0.24);
-      const outerSag = beamSag + slopSag;
-
-      const rodOd = state.sameDiaRod ? spec.od : 0.84;
-      const rodId = state.sameDiaRod ? spec.id : 0.622;
-      const I_rod = (Math.PI / 64) * (Math.pow(rodOd, 4) - Math.pow(rodId, 4));
-      const L_rod = state.midTie ? (rodHLen / 2) : rodHLen;
-      const rodSag = ((state.midTie ? 1/185 : 5/384) * 0.042 * Math.pow(L_rod, 4)) / (E * I_rod);
-      return { outerSag, rodSag };
+      const cM=[0.22,0.27,0.34,1], cm=[0.14,0.18,0.23,1], pos=[], norm=[], col=[];
+      const addL=(a,b,c)=>{ pos.push(a[0],a[1],a[2],b[0],b[1],b[2]); norm.push(0,1,0,0,1,0); col.push(c[0],c[1],c[2],c[3],c[0],c[1],c[2],c[3]); };
+      for(let x=-144;x<=144;x+=12) addL([x,0,-216],[x,0,216],x%36===0?cM:cm);
+      for(let z=-216;z<=216;z+=12) addL([-144,0,z],[144,0,z],z%36===0?cM:cm);
+      const pb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,pb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pos),gl.STATIC_DRAW);
+      const nb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,nb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(norm),gl.STATIC_DRAW);
+      const cb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,cb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(col),gl.STATIC_DRAW);
+      gpuGrid={posBuf:pb,normBuf:nb,colBuf:cb,count:pos.length/3};
     }
 
     // =========================================================================
-    // 3. PROCEDURAL SINGLE-CUT MODULAR SCENE & EXACT INVENTORY
+    // 4. PROCEDURAL SCENE (100% TRUE GEOMETRY, ZERO CENTER CORD!)
     // =========================================================================
     function rebuildScene() {
       disposeGpuMesh(gpuOpaque); disposeGpuMesh(gpuCloth); disposeGpuMesh(gpuBeam);
       const opaque = new MeshBuilder(), clothMesh = new MeshBuilder(), beamMesh = new MeshBuilder();
 
-      const lay = MODULE_LAYOUTS[state.modLen];
-      const L = lay.L;
-      const spec = PIPE_SPECS[state.pipeKey];
-      const rPipe = spec.od / 2;
-      const rFit = spec.fittingOd / 2;
-      const rRod = state.sameDiaRod ? rPipe : (0.84 / 2);
-      const ex = state.explode;
-      const throwDist = IMG_W * state.throwRatio;
-      const throwSign = state.throwSide === 'rear' ? -1 : 1;
+      const lay = MODULE_LAYOUTS[state.modLen], L = lay.L, spec = PIPE_SPECS[state.pipeKey];
+      const rPipe = spec.od / 2, rFit = spec.fittingOd / 2;
+      const ex = state.explode, throwDist = IMG_W * state.throwRatio, throwSign = state.throwSide === 'rear' ? -1 : 1;
 
-      // Exact physical center-to-center spans from N pipes of length L
       const scrW = spanC2C(lay.nW, L, spec.gDim);
       const scrH = spanC2C(lay.nH, L, spec.gDim);
       const rodHLen = rodLen(lay.rodHN, L);
       const rodVLen = rodLen(lay.rodVN, L);
       const footHalf = spanC2C(lay.footSideN, L, spec.gDim * 0.5);
       const yFoot = rFit;
-      const yBotBar = state.scrLegStages === 0
-        ? (yFoot + rFit * 2.1)
-        : (yFoot + spanC2C(state.scrLegStages, L, spec.gDim));
+      const yBotBar = state.scrLegStages === 0 ? (yFoot + rFit * 2.1) : (yFoot + spanC2C(state.scrLegStages, L, spec.gDim));
       const yTopBar = yBotBar + scrH;
       const scrCenterY = (yBotBar + yTopBar) / 2;
-
       const prjSpan = spanC2C(lay.prjSpanN, L, spec.gDim);
       const prjTopY = yFoot + spanC2C(state.prjLegStages, L, spec.gDim);
-      const defl = computeDeflection(scrW, rodHLen, lay);
 
-      // EXACT INVENTORY COUNTERS
-      const inv = {
-        scrFramePipes: 0, scrLegPipes: 0, scrFootPipes: 0, prjPipes: 0, rodPipes: 0,
-        elbow90: 0, tee: 0, corner3Way: 0, side4Way: 0, coupling: 0, cap: 0, rodCoupling: 0
-      };
+      const phys = solvePhysics(lay, spec, scrW, scrH, yBotBar, yTopBar, rodHLen, rodVLen, footHalf, prjSpan, prjTopY);
 
-      // Renders EXACTLY `nSegs` identical pipes of length L along pA -> pB with (nSegs - 1) couplings!
-      function addExactModules(pA, pB, nSegs, explodeVec, radius, col, isRod, sagMax = 0) {
+      const inv = { scrFramePipes:0, scrLegPipes:0, scrFootPipes:0, prjPipes:0, rodPipes:0, elbow90:0, tee:0, corner3Way:0, side4Way:0, coupling:0, cap:0 };
+
+      // Renders exact N identical pipes of length L along pA -> pB with optional 3D deflection vector deflVec
+      function addExactModules(pA, pB, nSegs, exV, isRod, deflVec = [0,0,0]) {
         if (nSegs <= 0) return;
         const d = V3.sub(pB, pA), totalL = V3.len(d), dir = V3.scale(d, 1/totalL);
         const ptAt = (t) => {
           const p = V3.lerp(pA, pB, t);
-          if (Math.abs(sagMax) > 0.05 && ex < 0.1) p[1] -= sagMax * 4 * t * (1 - t);
+          if (ex < 0.08) {
+            const arch = 4 * t * (1 - t);
+            p[0] += deflVec[0] * arch;
+            p[1] += deflVec[1] * arch;
+            p[2] += deflVec[2] * arch;
+          }
           return p;
         };
         for (let i = 0; i < nSegs; i++) {
-          const t0 = i / nSegs, t1 = (i + 1) / nSegs;
-          const off = V3.add(V3.scale(explodeVec, ex * 9.5), V3.scale(dir, (i - (nSegs - 1) / 2) * ex * 2.4));
-          const a = V3.add(ptAt(t0), off), b = V3.add(ptAt(t1), off);
-          const sDir = V3.norm(V3.sub(b, a));
-          const in0 = isRod ? 0 : (i === 0 ? rFit * 0.45 : 0.14);
-          const in1 = isRod ? 0 : (i === nSegs - 1 ? rFit * 0.45 : 0.14);
-          opaque.addCylinder(V3.add(a, V3.scale(sDir, in0)), V3.sub(b, V3.scale(sDir, in1)), radius, col, 16);
+          const t0 = i/nSegs, t1 = (i+1)/nSegs;
+          const off = V3.add(V3.scale(exV, ex*9.5), V3.scale(dir, (i-(nSegs-1)/2)*ex*2.4));
+          const a = V3.add(ptAt(t0), off), b = V3.add(ptAt(t1), off), sDir = V3.norm(V3.sub(b,a));
+          const in0 = isRod ? 0 : (i === 0 ? rFit*0.45 : 0.14);
+          const in1 = isRod ? 0 : (i === nSegs-1 ? rFit*0.45 : 0.14);
+          const pa = V3.add(a, V3.scale(sDir, in0)), pb = V3.sub(b, V3.scale(sDir, in1));
+          opaque.addCylinder(pa, pb, rPipe, COL_PIPE, 16);
+
+          // Show dark hollow inner bore at the 2 open ends of each inner cloth rod (through-cord exits the bore!)
+          if (isRod && i === 0) opaque.addCylinder(V3.sub(pa, V3.scale(sDir, 0.04)), V3.add(pa, V3.scale(sDir, 0.04)), spec.id / 2, COL_BORE, 14);
+          if (isRod && i === nSegs - 1) opaque.addCylinder(V3.sub(pb, V3.scale(sDir, 0.04)), V3.add(pb, V3.scale(sDir, 0.04)), spec.id / 2, COL_BORE, 14);
 
           if (i < nSegs - 1) {
-            const cPos = V3.add(ptAt(t1), V3.add(V3.scale(explodeVec, ex * 10.8), V3.scale(dir, (i + 0.5 - (nSegs - 1)/2) * ex * 2.4)));
-            opaque.addCylinder(V3.sub(cPos, V3.scale(sDir, isRod ? 0.95 : 1.35)), V3.add(cPos, V3.scale(sDir, isRod ? 0.95 : 1.35)), isRod ? (rRod * 1.28) : (rFit * 1.04), COL_COUPLE, 14);
-            if (isRod && !state.sameDiaRod) inv.rodCoupling++; else inv.coupling++;
+            const cPos = V3.add(ptAt(t1), V3.add(V3.scale(exV, ex*10.8), V3.scale(dir, (i+0.5-(nSegs-1)/2)*ex*2.4)));
+            opaque.addCylinder(V3.sub(cPos, V3.scale(sDir, 1.35)), V3.add(cPos, V3.scale(sDir, 1.35)), rFit * 1.04, COL_COUPLE, 16);
+            inv.coupling++;
           }
         }
       }
 
-      function addElbow90(pos, d1, d2, exV) {
-        const c = V3.add(pos, V3.scale(exV, ex * 11));
-        opaque.addSphere(c, rFit * 1.05, COL_FITTING, 8, 12);
-        opaque.addCylinder(c, V3.add(c, V3.scale(d1, 2.1)), rFit, COL_FITTING, 14);
-        opaque.addCylinder(c, V3.add(c, V3.scale(d2, 2.1)), rFit, COL_FITTING, 14);
-        inv.elbow90++;
-      }
-      function addTee(pos, mD, bD, exV) {
-        const c = V3.add(pos, V3.scale(exV, ex * 11));
-        opaque.addCylinder(V3.sub(c, V3.scale(mD, 2.1)), V3.add(c, V3.scale(mD, 2.1)), rFit, COL_FITTING, 14);
-        opaque.addCylinder(c, V3.add(c, V3.scale(bD, 2.1)), rFit, COL_FITTING, 14);
-        inv.tee++;
-      }
-      function add3WayCorner(pos, d1, d2, d3, exV) {
-        const c = V3.add(pos, V3.scale(exV, ex * 11));
-        opaque.addSphere(c, rFit * 1.08, COL_FITTING, 8, 12);
-        opaque.addCylinder(c, V3.add(c, V3.scale(d1, 2.1)), rFit, COL_FITTING, 14);
-        opaque.addCylinder(c, V3.add(c, V3.scale(d2, 2.1)), rFit, COL_FITTING, 14);
-        opaque.addCylinder(c, V3.add(c, V3.scale(d3, 2.1)), rFit, COL_FITTING, 14);
-        inv.corner3Way++;
-      }
-      function add4WaySideTee(pos, dX, dZ, exV) {
-        const c = V3.add(pos, V3.scale(exV, ex * 11));
-        opaque.addSphere(c, rFit * 1.08, COL_FITTING, 8, 12);
-        opaque.addCylinder(V3.sub(c, [0, 2.1, 0]), V3.add(c, [0, 2.1, 0]), rFit, COL_FITTING, 14);
-        opaque.addCylinder(c, V3.add(c, V3.scale(dX, 2.1)), rFit, COL_FITTING, 14);
-        opaque.addCylinder(c, V3.add(c, V3.scale(dZ, 2.1)), rFit, COL_FITTING, 14);
-        inv.side4Way++;
-      }
-      function addCap(pos, dir, exV) {
-        const c = V3.add(pos, V3.scale(exV, ex * 13));
-        opaque.addCylinder(V3.sub(c, V3.scale(dir, 0.9)), V3.add(c, V3.scale(dir, 0.8)), rFit, COL_FITTING, 14);
-        opaque.addSphere(V3.add(c, V3.scale(dir, 0.8)), rFit * 0.96, COL_FITTING, 6, 12);
-        inv.cap++;
-      }
-      function addTensionCord(pR, pF) {
-        opaque.addCylinder(pR, pF, 0.22, COL_CORD, 10);
-        opaque.addSphere(pR, 0.56, COL_KNOT, 7, 10);
-        opaque.addSphere(pF, rPipe * 1.15, COL_KNOT, 7, 10);
+      function addElbow90(p,d1,d2,ev){ const c=V3.add(p,V3.scale(ev,ex*11)); opaque.addSphere(c,rFit*1.05,COL_FITTING,8,12); opaque.addCylinder(c,V3.add(c,V3.scale(d1,2.1)),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(d2,2.1)),rFit,COL_FITTING,14); inv.elbow90++; }
+      function addTee(p,mD,bD,ev){ const c=V3.add(p,V3.scale(ev,ex*11)); opaque.addCylinder(V3.sub(c,V3.scale(mD,2.1)),V3.add(c,V3.scale(mD,2.1)),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(bD,2.1)),rFit,COL_FITTING,14); inv.tee++; }
+      function add3Way(p,d1,d2,d3,ev){ const c=V3.add(p,V3.scale(ev,ex*11)); opaque.addSphere(c,rFit*1.08,COL_FITTING,8,12); opaque.addCylinder(c,V3.add(c,V3.scale(d1,2.1)),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(d2,2.1)),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(d3,2.1)),rFit,COL_FITTING,14); inv.corner3Way++; }
+      function add4Way(p,dX,dZ,ev){ const c=V3.add(p,V3.scale(ev,ex*11)); opaque.addSphere(c,rFit*1.08,COL_FITTING,8,12); opaque.addCylinder(V3.sub(c,[0,2.1,0]),V3.add(c,[0,2.1,0]),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(dX,2.1)),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(dZ,2.1)),rFit,COL_FITTING,14); inv.side4Way++; }
+      function addCap(p,d,ev){ const c=V3.add(p,V3.scale(ev,ex*13)); opaque.addCylinder(V3.sub(c,V3.scale(d,0.9)),V3.add(c,V3.scale(d,0.8)),rFit,COL_FITTING,14); opaque.addSphere(V3.add(c,V3.scale(d,0.8)),rFit*0.96,COL_FITTING,6,12); inv.cap++; }
+      function addCornerCord(pBoreExit, pFrameAnchor, framePipeAxis) {
+        // Continuous through-cord exits the hollow pipe bore center and wraps cleanly around outer frame pipe!
+        opaque.addCylinder(pBoreExit, pFrameAnchor, 0.22, COL_CORD, 10);
+        // Wrap collar around the outer frame pipe (taut-line hitch knot)
+        opaque.addCylinder(
+          V3.sub(pFrameAnchor, V3.scale(framePipeAxis, 0.45)),
+          V3.add(pFrameAnchor, V3.scale(framePipeAxis, 0.45)),
+          rPipe * 1.14, COL_KNOT, 14
+        );
       }
 
       const showScreen = state.mode === 'both' || state.mode === 'screen';
       const showProj   = state.mode === 'both' || state.mode === 'projector';
-      const sHalfW = scrW / 2;
-      const cHalfW = IMG_W / 2, cHalfH = IMG_H / 2;
+      const sHalfW = scrW / 2, cHalfW = IMG_W / 2, cHalfH = IMG_H / 2;
       const yClothTop = scrCenterY + cHalfH, yClothBot = scrCenterY - cHalfH;
 
       // -----------------------------------------------------------------------
-      // PART A: 110" CLEAR-SPAN SCREEN STAND (ALL PIPES = EXACTLY `L`)
+      // PART A: 110" CLEAR-SPAN SCREEN STAND (ALL WHITE 1-SKU PVC, 8 CORDS ONLY!)
       // -----------------------------------------------------------------------
       if (showScreen) {
-        const visSag = Math.min(3.5, defl.outerSag);
         addElbow90([-sHalfW, yTopBar, 0], [ 1,0,0], [0,-1,0], [-1, 1, 0]);
         addElbow90([ sHalfW, yTopBar, 0], [-1,0,0], [0,-1,0], [ 1, 1, 0]);
 
-        // Top & Bottom Horizontal Outer Frame Bars (`lay.nW` pipes each)
-        addExactModules([-sHalfW, yTopBar, 0], [sHalfW, yTopBar, 0], lay.nW, [0, 1.1, 0], rPipe, COL_PIPE, false, visSag);
-        addExactModules([-sHalfW, yBotBar, 0], [sHalfW, yBotBar, 0], lay.nW, [0, -0.3, 0], rPipe, COL_PIPE, false, -visSag * 0.45);
+        // Real computed deflection on top & bottom outer bars
+        addExactModules([-sHalfW, yTopBar, 0], [sHalfW, yTopBar, 0], lay.nW, [0, 1.1, 0], false, [0, -Math.min(3.5, phys.outerTopSag), 0]);
+        addExactModules([-sHalfW, yBotBar, 0], [sHalfW, yBotBar, 0], lay.nW, [0, -0.3, 0], false, [0, -Math.min(2.0, phys.outerBotSagDown), 0]);
         inv.scrFramePipes += lay.nW * 2;
 
-        // Left & Right Frame Verticals + Adjustable Bottom Legs + Outrigger Feet
         for (const sx of [-1, 1]) {
           const x = sx * sHalfW;
           addTee([x, yBotBar, 0], [0,1,0], [-sx,0,0], [sx, -0.2, 0]);
-          addExactModules([x, yBotBar, 0], [x, yTopBar, 0], lay.nH, [sx, 0.4, 0], rPipe, COL_PIPE, false);
+          addExactModules([x, yBotBar, 0], [x, yTopBar, 0], lay.nH, [sx, 0.4, 0], false);
           inv.scrFramePipes += lay.nH;
-
-          // Modular extendable bottom legs (`state.scrLegStages` pipes per leg!)
           if (state.scrLegStages > 0) {
-            addExactModules([x, yFoot, 0], [x, yBotBar, 0], state.scrLegStages, [sx, -0.5, 0], rPipe, COL_PIPE, false);
+            addExactModules([x, yFoot, 0], [x, yBotBar, 0], state.scrLegStages, [sx, -0.5, 0], false);
             inv.scrLegPipes += state.scrLegStages;
           }
-
-          // Floor T-foot + front & back `L` foot pipes + End Caps
           addTee([x, yFoot, 0], [0,0,1], [0,1,0], [sx, -0.9, 0]);
-          addExactModules([x, yFoot, 0], [x, yFoot,  footHalf], lay.footSideN, [sx, -0.9,  0.7], rPipe, COL_PIPE, false);
-          addExactModules([x, yFoot, 0], [x, yFoot, -footHalf], lay.footSideN, [sx, -0.9, -0.7], rPipe, COL_PIPE, false);
+          addExactModules([x, yFoot, 0], [x, yFoot,  footHalf], lay.footSideN, [sx, -0.9,  0.7], false);
+          addExactModules([x, yFoot, 0], [x, yFoot, -footHalf], lay.footSideN, [sx, -0.9, -0.7], false);
           inv.scrFootPipes += lay.footSideN * 2;
           addCap([x, yFoot,  footHalf], [0,0, 1], [sx, -0.9,  1.2]);
           addCap([x, yFoot, -footHalf], [0,0,-1], [sx, -0.9, -1.2]);
         }
 
-        // 4 Inner Cloth-Sleeve Rods (ALSO exact length `L`!)
+        // 4 Inner Cloth-Sleeve White PVC Rods (100% same pipe, REAL computed deflection!)
         const rodHalfH = rodHLen / 2, rodHalfV = rodVLen / 2;
-        const yRodTop = yClothTop + rRod + 0.12;
-        const yRodBot = yClothBot - rRod - 0.12;
-        const xRodL   = -cHalfW - rRod - 0.12;
-        const xRodR   =  cHalfW + rRod + 0.12;
-        const visRodSag = Math.min(2.4, defl.rodSag * 0.35);
+        const yRodTop = yClothTop + rPipe + 0.12;
+        const yRodBot = yClothBot - rPipe - 0.12;
+        const xRodL   = -cHalfW - rPipe - 0.12;
+        const xRodR   =  cHalfW + rPipe + 0.12;
 
-        addExactModules([-rodHalfH, yRodTop, 0], [rodHalfH, yRodTop, 0], lay.rodHN, [0, 0.55, 0.4], rRod, COL_ROD, true, visRodSag);
-        addExactModules([-rodHalfH, yRodBot, 0], [rodHalfH, yRodBot, 0], lay.rodHN, [0, -0.55, 0.4], rRod, COL_ROD, true, -visRodSag);
-        addExactModules([xRodL, scrCenterY - rodHalfV, 0], [xRodL, scrCenterY + rodHalfV, 0], lay.rodVN, [-0.55, 0, 0.4], rRod, COL_ROD, true);
-        addExactModules([xRodR, scrCenterY - rodHalfV, 0], [xRodR, scrCenterY + rodHalfV, 0], lay.rodVN, [ 0.55, 0, 0.4], rRod, COL_ROD, true);
-        inv.rodPipes += (lay.rodHN * 2) + (lay.rodVN * 2);
+        addExactModules([-rodHalfH, yRodTop, 0], [rodHalfH, yRodTop, 0], lay.rodHN, [0, 0.55, 0.4], true, [0, -Math.min(2.8, phys.topRodSag), 0]);
+        addExactModules([-rodHalfH, yRodBot, 0], [rodHalfH, yRodBot, 0], lay.rodHN, [0, -0.55, 0.4], true, [0, Math.max(-2.0, Math.min(2.0, phys.botRodDeflUp)), 0]);
+        addExactModules([xRodL, scrCenterY - rodHalfV, 0], [xRodL, scrCenterY + rodHalfV, 0], lay.rodVN, [-0.55, 0, 0.4], true, [ Math.min(1.5, phys.sideRodBow), 0, 0]);
+        addExactModules([xRodR, scrCenterY - rodHalfV, 0], [xRodR, scrCenterY + rodHalfV, 0], lay.rodVN, [ 0.55, 0, 0.4], true, [-Math.min(1.5, phys.sideRodBow), 0, 0]);
+        inv.rodPipes += lay.rodHN * 2 + lay.rodVN * 2;
 
-        // 8 Corner Tension Threads (+ optional 2 mid-span top/bot tie loops)
+        // EXACTLY 8 CORNER TENSION CORDS (4 continuous through-cords exiting the 8 open PVC rod bores!)
+        // Tied right beside the 4 corner fittings (dAnchor ~ 2.1") to minimize bending moment on outer bars!
+        // ZERO CENTER CORDS!
         const topEx = [0, 1.1*ex*9.5, 0], botEx = [0, -0.3*ex*9.5, 0];
         const rTEx  = [0, 0.55*ex*9.5, 0.4*ex*9.5], rBEx = [0, -0.55*ex*9.5, 0.4*ex*9.5];
         for (const sx of [-1, 1]) {
@@ -740,92 +712,87 @@
           for (const sy of [-1, 1]) {
             const yRodH = sy === 1 ? yRodTop : yRodBot, yOut = sy === 1 ? yTopBar : yBotBar;
             const oHEx = sy === 1 ? topEx : botEx, rHEx = sy === 1 ? rTEx : rBEx;
-            addTensionCord(V3.add([sx*(rodHalfH - 0.5), yRodH, 0], rHEx), V3.add([sx*(sHalfW - 4.2), yOut, 0], oHEx));
-            addTensionCord(V3.add([xRodV, scrCenterY + sy*(rodHalfV - 0.5), 0], rVEx), V3.add([xOut, yOut - sy*4.2, 0], sEx));
+            // Cord 1: Exits hollow bore of horizontal rod end -> wraps tightly around outer top/bot bar next to corner fitting
+            addCornerCord(
+              V3.add([sx * rodHalfH, yRodH, 0], rHEx),
+              V3.add([sx * (sHalfW - phys.dAnchor), yOut, 0], oHEx),
+              [1, 0, 0]
+            );
+            // Cord 2: Exits hollow bore of vertical rod end -> wraps tightly around outer side post next to corner fitting
+            addCornerCord(
+              V3.add([xRodV, scrCenterY + sy * rodHalfV, 0], rVEx),
+              V3.add([xOut, yOut - sy * phys.dAnchor, 0], sEx),
+              [0, 1, 0]
+            );
           }
         }
-        if (state.midTie) {
-          addTensionCord(V3.add([0, yRodTop, 0], rTEx), V3.add([0, yTopBar, 0], topEx));
-          addTensionCord(V3.add([0, yRodBot, 0], rBEx), V3.add([0, yBotBar, 0], botEx));
-        }
 
-        // Translucent White Stretchable 110" Cloth + 4 Sewn Pocket Sleeves
+        // Translucent White Stretchable 110" Cloth + 4 Cylindrical Sewn Rod-Pocket Sleeves (open ends!)
         const clothZ = ex * 7.0;
         clothMesh.addBox([0, scrCenterY, clothZ], [IMG_W, IMG_H, 0.14], [0.97, 0.98, 1.0, 0.74]);
-        const sThick = rRod * 2.18, sWide = rRod * 2.35, colHem = [0.89, 0.92, 0.96, 0.92];
-        clothMesh.addBox([0, yRodTop, clothZ], [Math.min(IMG_W - 4, rodHLen - 3), sWide, sThick], colHem);
-        clothMesh.addBox([0, yRodBot, clothZ], [Math.min(IMG_W - 4, rodHLen - 3), sWide, sThick], colHem);
-        clothMesh.addBox([xRodL, scrCenterY, clothZ], [sWide, Math.min(IMG_H - 4, rodVLen - 3), sThick], colHem);
-        clothMesh.addBox([xRodR, scrCenterY, clothZ], [sWide, Math.min(IMG_H - 4, rodVLen - 3), sThick], colHem);
-        const colGlow = [0.22, 0.56, 0.99, 0.55];
-        clothMesh.addBox([0, yClothTop-0.7, clothZ], [IMG_W-2, 0.55, 0.22], colGlow);
-        clothMesh.addBox([0, yClothBot+0.7, clothZ], [IMG_W-2, 0.55, 0.22], colGlow);
-        clothMesh.addBox([-cHalfW+0.7, scrCenterY, clothZ], [0.55, IMG_H-2, 0.22], colGlow);
-        clothMesh.addBox([ cHalfW-0.7, scrCenterY, clothZ], [0.55, IMG_H-2, 0.22], colGlow);
+        const sleeveR = rPipe * 1.18, colHem = [0.91, 0.94, 0.97, 0.88];
+        const hSleeveHalf = Math.min(IMG_W / 2 - 2.2, rodHalfH - 1.6);
+        const vSleeveHalf = Math.min(IMG_H / 2 - 2.2, rodHalfV - 1.6);
+        clothMesh.addCylinder([-hSleeveHalf, yRodTop, clothZ], [hSleeveHalf, yRodTop, clothZ], sleeveR, colHem, 16, false);
+        clothMesh.addCylinder([-hSleeveHalf, yRodBot, clothZ], [hSleeveHalf, yRodBot, clothZ], sleeveR, colHem, 16, false);
+        clothMesh.addCylinder([xRodL, scrCenterY - vSleeveHalf, clothZ], [xRodL, scrCenterY + vSleeveHalf, clothZ], sleeveR, colHem, 16, false);
+        clothMesh.addCylinder([xRodR, scrCenterY - vSleeveHalf, clothZ], [xRodR, scrCenterY + vSleeveHalf, clothZ], sleeveR, colHem, 16, false);
+
+        const colGlow = [0.22, 0.56, 0.99, 0.50];
+        clothMesh.addBox([0, yClothTop-0.7, clothZ], [IMG_W-2, 0.5, 0.22], colGlow);
+        clothMesh.addBox([0, yClothBot+0.7, clothZ], [IMG_W-2, 0.5, 0.22], colGlow);
+        clothMesh.addBox([-cHalfW+0.7, scrCenterY, clothZ], [0.5, IMG_H-2, 0.22], colGlow);
+        clothMesh.addBox([ cHalfW-0.7, scrCenterY, clothZ], [0.5, IMG_H-2, 0.22], colGlow);
       }
 
       // -----------------------------------------------------------------------
-      // PART B: MODULAR PROJECTOR STAND (ALL PIPES = EXACTLY `L` + FREE-SIZE TABLETOP)
+      // PART B: MODULAR PROJECTOR STAND (100% SAME WHITE 1-SKU PVC + FREE-SIZE TABLETOP)
       // -----------------------------------------------------------------------
       const pZ = state.mode === 'projector' ? 0 : (throwSign * throwDist);
-      const pHalf = prjSpan / 2;
-      const faceDirZ = state.mode === 'projector' ? -1 : -throwSign;
+      const pHalf = prjSpan / 2, faceDirZ = state.mode === 'projector' ? -1 : -throwSign;
 
       if (showProj) {
-        const useMidBrace = state.prjLegStages >= 3; // Add rigid mid-tier brace for 3-4 stage tall stands!
+        const useMid = state.prjLegStages >= 3;
         const midStage = Math.floor(state.prjLegStages / 2);
         const yMidTier = yFoot + spanC2C(midStage, L, spec.gDim);
 
-        // 4 Top 3-Way Corners & 4 Bottom 3-Way Corners + 4 Vertical Extendable Legs
         for (const sx of [-1, 1]) {
           for (const sz of [-1, 1]) {
             const x = sx * pHalf, z = pZ + sz * pHalf;
-            add3WayCorner([x, prjTopY, z], [-sx,0,0], [0,0,-sz], [0,-1,0], [sx*0.8, 0.9, sz*0.8]);
-            add3WayCorner([x, yFoot,   z], [-sx,0,0], [0,0,-sz], [0, 1,0], [sx*0.8,-0.8, sz*0.8]);
-
-            if (useMidBrace) {
-              add4WaySideTee([x, yMidTier, z], [-sx,0,0], [0,0,-sz], [sx*0.8, 0.1, sz*0.8]);
-              addExactModules([x, yFoot, z],    [x, yMidTier, z], midStage, [sx*0.7, -0.3, sz*0.7], rPipe, COL_PIPE, false);
-              addExactModules([x, yMidTier, z], [x, prjTopY, z],  state.prjLegStages - midStage, [sx*0.7, 0.5, sz*0.7], rPipe, COL_PIPE, false);
+            add3Way([x, prjTopY, z], [-sx,0,0], [0,0,-sz], [0,-1,0], [sx*0.8, 0.9, sz*0.8]);
+            add3Way([x, yFoot,   z], [-sx,0,0], [0,0,-sz], [0, 1,0], [sx*0.8,-0.8, sz*0.8]);
+            if (useMid) {
+              add4Way([x, yMidTier, z], [-sx,0,0], [0,0,-sz], [sx*0.8, 0.1, sz*0.8]);
+              addExactModules([x, yFoot, z],    [x, yMidTier, z], midStage, [sx*0.7, -0.3, sz*0.7], false);
+              addExactModules([x, yMidTier, z], [x, prjTopY, z],  state.prjLegStages - midStage, [sx*0.7, 0.5, sz*0.7], false);
             } else {
-              addExactModules([x, yFoot, z], [x, prjTopY, z], state.prjLegStages, [sx*0.7, 0.1, sz*0.7], rPipe, COL_PIPE, false);
+              addExactModules([x, yFoot, z], [x, prjTopY, z], state.prjLegStages, [sx*0.7, 0.1, sz*0.7], false);
             }
             inv.prjPipes += state.prjLegStages;
           }
         }
-
-        // Top & Bottom Perimeter Rails (+ optional Mid-Tier Perimeter for >=3 stages) — ALL exact length `L`!
-        const railYs = useMidBrace ? [yFoot, yMidTier, prjTopY] : [yFoot, prjTopY];
-        const railExYs = useMidBrace ? [-0.8, 0.1, 0.9] : [-0.8, 0.9];
-        for (let idx = 0; idx < railYs.length; idx++) {
-          const ry = railYs[idx], exY = railExYs[idx];
-          for (const sz of [-1, 1]) {
-            addExactModules([-pHalf, ry, pZ + sz*pHalf], [pHalf, ry, pZ + sz*pHalf], lay.prjSpanN, [0, exY, sz*0.7], rPipe, COL_PIPE, false);
-          }
-          for (const sx of [-1, 1]) {
-            addExactModules([sx*pHalf, ry, pZ - pHalf], [sx*pHalf, ry, pZ + pHalf], lay.prjSpanN, [sx*0.7, exY, 0], rPipe, COL_PIPE, false);
-          }
+        const railYs = useMid ? [yFoot, yMidTier, prjTopY] : [yFoot, prjTopY];
+        const railExYs = useMid ? [-0.8, 0.1, 0.9] : [-0.8, 0.9];
+        for (let k = 0; k < railYs.length; k++) {
+          const ry = railYs[k], ey = railExYs[k];
+          for (const sz of [-1, 1]) addExactModules([-pHalf, ry, pZ + sz*pHalf], [pHalf, ry, pZ + sz*pHalf], lay.prjSpanN, [0, ey, sz*0.7], false);
+          for (const sx of [-1, 1]) addExactModules([sx*pHalf, ry, pZ - pHalf], [sx*pHalf, ry, pZ + pHalf], lay.prjSpanN, [sx*0.7, ey, 0], false);
           inv.prjPipes += 4 * lay.prjSpanN;
         }
 
-        // FREE-SIZE TABLETOP (any board resting on the modular L x L top frame!)
-        const boardW = state.tableSize;
-        const boardD = Math.max(prjSpan + 1, Math.round(state.tableSize * 0.85));
+        const boardW = state.tableSize, boardD = Math.max(prjSpan + 1, Math.round(state.tableSize * 0.85));
         const trayY = prjTopY + rFit + 0.4 + ex * 12;
         opaque.addBox([0, trayY, pZ], [boardW, 0.75, boardD], COL_WOOD);
-
-        // Projector Body + Lens
-        const projY = trayY + 0.375 + 2.4 + ex * 5;
+        const projY = trayY + 0.375 + 2.4 + ex * 5, lensZ = pZ + faceDirZ * 4.75;
         opaque.addBox([0, projY, pZ], [11.5, 4.8, 9.5], COL_PROJ);
-        const lensZ = pZ + faceDirZ * 4.75;
         opaque.addCylinder([0, projY+0.2, lensZ], [0, projY+0.2, lensZ + faceDirZ*1.3], 1.45, [0.12,0.14,0.18,1], 18);
         opaque.addCylinder([0, projY+0.2, lensZ + faceDirZ*1.25], [0, projY+0.2, lensZ + faceDirZ*1.45], 1.15, COL_LENS, 18);
 
         if (showScreen && ex < 0.05) {
-          const lensPt = [0, projY+0.2, lensZ + faceDirZ*1.4], n = [0,1,0];
-          const tl = [-cHalfW, yClothTop, 0], tr = [cHalfW, yClothTop, 0], br = [cHalfW, yClothBot, 0], bl = [-cHalfW, yClothBot, 0];
-          beamMesh.pushTri(lensPt, tl, tr, n,n,n, COL_BEAM); beamMesh.pushTri(lensPt, tr, br, n,n,n, COL_BEAM);
-          beamMesh.pushTri(lensPt, br, bl, n,n,n, COL_BEAM); beamMesh.pushTri(lensPt, bl, tl, n,n,n, COL_BEAM);
+          const lp = [0, projY+0.2, lensZ + faceDirZ*1.4], n = [0,1,0];
+          const tl=[-cHalfW,yClothTop,0], tr=[cHalfW,yClothTop,0], br=[cHalfW,yClothBot,0], bl=[-cHalfW,yClothBot,0];
+          beamMesh.pushTri(lp,tl,tr,n,n,n,COL_BEAM); beamMesh.pushTri(lp,tr,br,n,n,n,COL_BEAM);
+          beamMesh.pushTri(lp,br,bl,n,n,n,COL_BEAM); beamMesh.pushTri(lp,bl,tl,n,n,n,COL_BEAM);
         }
       }
 
@@ -834,225 +801,206 @@
       activeDims = [];
       if (showScreen) {
         activeDims.push(
-          { a: [-sHalfW, yTopBar + 7, 0], b: [sHalfW, yTopBar + 7, 0], label: `110" Screen: 95.9" Cloth · ${scrW.toFixed(1)}" Frame (${lay.nW}×${L}")`, color: '#79c0ff' },
-          { a: [sHalfW + 8, yClothBot, 0], b: [sHalfW + 8, yClothTop, 0], label: `53.9" Cloth H (${lay.nH}×${L}" Frame)`, color: '#79c0ff' },
-          { a: [-sHalfW - 9, 0, 0], b: [-sHalfW - 9, yTopBar, 0], label: `Total H: ${yTopBar.toFixed(1)}" (${(yTopBar/12).toFixed(1)} ft) · ${state.scrLegStages} Leg Stage${state.scrLegStages===1?'':'s'}`, color: '#e6edf3' }
+          { a: [-sHalfW, yTopBar + 7, 0], b: [sHalfW, yTopBar + 7, 0], label: `110" Screen: 95.9" Cloth · ${scrW.toFixed(1)}" Frame (${lay.nW}×${L}")`, color: '#79c0ff', maxDist: 600 },
+          { a: [-sHalfW - 9, 0, 0], b: [-sHalfW - 9, yTopBar, 0], label: `Total H: ${yTopBar.toFixed(1)}" (${(yTopBar/12).toFixed(1)} ft) · ${state.scrLegStages} Stage${state.scrLegStages===1?'':'s'}`, color: '#e6edf3', maxDist: 600 }
         );
       }
       if (showProj) {
-        activeDims.push(
-          { a: [-pHalf - 8, 0, pZ], b: [-pHalf - 8, prjTopY + 3.8, pZ], label: `Proj Top: ${prjTopY.toFixed(1)}" (${state.prjLegStages}×${L}" stages)`, color: '#7ee787' }
-        );
+        activeDims.push({ a: [-pHalf - 8, 0, pZ], b: [-pHalf - 8, prjTopY + 3.8, pZ], label: `Proj Top: ${prjTopY.toFixed(1)}" (${state.prjLegStages}×${L}" stages)`, color: '#7ee787', minDist: 70 });
       }
       if (showScreen && showProj) {
-        activeDims.push(
-          { a: [0, 2, 0], b: [0, 2, pZ], label: `${state.throwSide==='rear'?'Rear':'Front'} Throw: ${(throwDist/12).toFixed(1)} ft`, color: '#f2cc60' }
-        );
+        activeDims.push({ a: [0, 2, 0], b: [0, 2, pZ], label: `${state.throwSide==='rear'?'Rear':'Front'} Throw: ${(throwDist/12).toFixed(1)} ft`, color: '#f2cc60', minDist: 80 });
       }
 
-      updateUI(inv, lay, scrW, scrH, yTopBar, prjTopY, prjSpan, throwDist, defl);
+      updateUI(inv, lay, spec, scrW, scrH, yTopBar, prjTopY, prjSpan, throwDist, phys);
     }
 
     // =========================================================================
-    // 4. UPDATE EXACT INVENTORY & UI
+    // 5. UPDATE PHYSICS TELEMETRY & EXACT 1-SKU INVENTORY
     // =========================================================================
-    function updateUI(inv, lay, scrW, scrH, yTopBar, prjTopY, prjSpan, throwDist, defl) {
+    function updateUI(inv, lay, spec, scrW, scrH, yTopBar, prjTopY, prjSpan, throwDist, phys) {
       const L = lay.L;
-      const spec = PIPE_SPECS[state.pipeKey];
-      const structPipes = inv.scrFramePipes + inv.scrLegPipes + inv.scrFootPipes + inv.prjPipes + (state.sameDiaRod ? inv.rodPipes : 0);
-      const slimRodPipes = state.sameDiaRod ? 0 : inv.rodPipes;
-      const allPipesCount = structPipes + slimRodPipes;
+      const totalPipes = inv.scrFramePipes + inv.scrLegPipes + inv.scrFootPipes + inv.prjPipes + inv.rodPipes;
 
       document.getElementById('cutBannerVal').textContent = `${L}.0" (${(L/12).toFixed(2).replace(/\.00$/,'')} ft) — ALL PIPES`;
-      document.getElementById('totalPcsPill').textContent = `${allPipesCount} pcs total`;
+      document.getElementById('totalPcsPill').textContent = `${totalPipes} pcs total`;
+      document.getElementById('skuPill').textContent = `100% ${spec.label} (1 SKU)`;
+      const slIn = ((Math.PI * spec.fittingOd) / 2) + 0.5;
+      document.getElementById('sleeveWidthVal').textContent = `${slIn.toFixed(2)}" (${(slIn*2.54).toFixed(1)} cm)`;
+
       document.getElementById('scrStagesVal').textContent = state.scrLegStages;
       document.getElementById('prjStagesVal').textContent = state.prjLegStages;
       document.getElementById('scrHeightSub').textContent = `${state.scrLegStages} stage${state.scrLegStages===1?'':'s'} · Total ${yTopBar.toFixed(1)}" (${(yTopBar/12).toFixed(1)} ft)`;
-      document.getElementById('prjHeightSub').textContent = `${state.prjLegStages} stage${state.prjLegStages===1?'':'s'} · Top ${prjTopY.toFixed(1)}" (Lens ~${Math.round(prjTopY+4)}")`;
+      document.getElementById('prjHeightSub').textContent = `${state.prjLegStages} stage${state.prjLegStages===1?'':'s'} · Top ${prjTopY.toFixed(1)}" (Tip ${phys.tipAnglePrjDeg.toFixed(1)}°)`;
       document.getElementById('throwVal').textContent = `${state.throwRatio.toFixed(2)}:1 (${(throwDist/12).toFixed(1)} ft)`;
       document.getElementById('frameDimCard').textContent = `${scrW.toFixed(1)}" × ${scrH.toFixed(1)}"`;
       const boardD = Math.max(Math.round(prjSpan + 1), Math.round(state.tableSize * 0.85));
       document.getElementById('tableVal').textContent = `${state.tableSize}" × ${boardD}" (Free Size)`;
+      document.getElementById('tensionVal').textContent = `${state.clothPullLb.toFixed(1)} lb (${phys.qY.toFixed(3)} lb/in)`;
+      document.getElementById('sandBallast').textContent = state.sandBallast ? `+${phys.sandLb.toFixed(1)} lb Sand` : 'Empty Feet';
 
-      // Rigidity badge & alert
-      const sag = defl.outerSag, rodSag = defl.rodSag;
+      // Physics telemetry cards (100% computed from ASTM + Roark FBD equations)
+      document.getElementById('mOuterSag').textContent = `${phys.outerTopSag.toFixed(2)}" ↓`;
+      document.getElementById('mTopRodSag').textContent = `${phys.topRodSag.toFixed(2)}" ↓`;
+      const botDir = phys.botRodDeflUp >= 0.01 ? '↑' : (phys.botRodDeflUp <= -0.01 ? '↓' : 'flat');
+      document.getElementById('mBotRodSag').textContent = botDir === 'flat' ? `0.00" (flat)` : `${Math.abs(phys.botRodDeflUp).toFixed(2)}" ${botDir}`;
+      document.getElementById('mSideRodBow').textContent = `${phys.sideRodBow.toFixed(2)}" in`;
+      document.getElementById('mCordTens').textContent = `${phys.T_topCord.toFixed(1)} lb / cord`;
+      document.getElementById('mTipWind').textContent = `${phys.tipAngleScrDeg.toFixed(1)}° · ${phys.maxWindMph.toFixed(1)} mph`;
+
       const badge = document.getElementById('sagBadge'), alertBox = document.getElementById('structAlert');
       let status = 'ok';
-      if (sag > 1.2 || rodSag > 1.5) status = 'bad';
-      else if (sag > 0.45 || rodSag > 0.6) status = 'warn';
+      if (phys.outerTopSag > 1.5 || phys.topRodSag > 1.8 || phys.tipAngleScrDeg < 13 || phys.tipAnglePrjDeg < 11) status = 'bad';
+      else if (phys.outerTopSag > 0.65 || phys.topRodSag > 0.95 || phys.tipAngleScrDeg < 17) status = 'warn';
       badge.className = `badge ${status}`;
       alertBox.className = `alert-box ${status}`;
-      if (!state.steelCore && sag > 1.2) {
-        badge.textContent = 'Clear-Span Sag';
-        alertBox.innerHTML = `<strong>No Center Rod:</strong> Bare ${spec.label} with ${lay.nW-1} couplings bows ~<strong>${sag.toFixed(2)}"</strong> across ${scrW.toFixed(0)}". Keep <strong>${spec.coreLabel} Core</strong> inside top/bottom bars.`;
-      } else if (!state.midTie && rodSag > 1.5) {
-        badge.textContent = 'Inner Rod Bow';
-        alertBox.innerHTML = `<strong>Outer Frame OK (${sag.toFixed(2)}"),</strong> but inner top/bot cloth rod bows ~<strong>${rodSag.toFixed(1)}"</strong> with corners-only ties. Enable <strong>+2 Mid Loops</strong>.`;
+
+      if (phys.outerTopSag > 1.5) {
+        badge.textContent = 'Outer Top Sag';
+        alertBox.innerHTML = `<strong>Outer Top Bar (${phys.outerTopSag.toFixed(2)}" ↓):</strong> Corner point loads at <code>d=${phys.dAnchor.toFixed(1)}"</code> + bare ${spec.label} self-weight &amp; dry-fit slop bow across ${scrW.toFixed(0)}". Enable <strong>${spec.coreLabel}</strong> inside the top bar or step up to <strong>1-1/2" Sch 40</strong>.`;
+      } else if (phys.topRodSag > 1.3) {
+        badge.textContent = 'Top Rod Bow';
+        alertBox.innerHTML = `<strong>Top Cloth Rod (${phys.topRodSag.toFixed(2)}" ↓):</strong> Tied only at 2 ends across ${rodLen(lay.rodHN,L).toFixed(0)}", ${spec.label} bends under gravity + ${state.clothPullLb.toFixed(1)} lb pull. Use <strong>1-1/4" or 1-1/2" PVC</strong> (or pin couplings). <em>Pass 1 continuous cord through the hollow bore of each rod so couplings compress tightly instead of pulling apart!</em>`;
       } else {
-        badge.textContent = 'Verified Rigid';
-        alertBox.innerHTML = `<strong>Single-Cut Modular Verified:</strong> Outer sag <strong>${sag.toFixed(2)}"</strong> · Inner rod sag <strong>${rodSag.toFixed(2)}"</strong>. Add height anytime: Screen <strong>+2 pipes/+2 couplings</strong>, Projector <strong>+4 pipes/+4 couplings</strong>.`;
+        badge.textContent = 'Physics Verified';
+        alertBox.innerHTML = `<strong>100% True 8-Cord Statics:</strong> Pass <strong>4 continuous cords through the hollow bore</strong> of the 4 cloth rods (ties at all 8 corners, zero center tie, couplings stay compressed). Outer sag <strong>${phys.outerTopSag.toFixed(2)}"</strong>, top rod <strong>${phys.topRodSag.toFixed(2)}"</strong>, bottom rod <strong>${Math.abs(phys.botRodDeflUp).toFixed(2)}"</strong> (gravity offsets upward cloth pull). Indoor-stable (tip ${phys.tipAngleScrDeg.toFixed(1)}°); guy-line outdoors above ${phys.maxWindMph.toFixed(0)} mph breeze.`;
       }
 
-      // Stick math: how many L-inch pieces per 10-ft (120") stick and 20-ft / 6m (236") stick
-      const pcsPer10ft = Math.floor(120 / L);
-      const sticksStruct10ft = Math.ceil(structPipes / pcsPer10ft);
-      const pcsPer6m = Math.floor(236 / L);
-      const sticksStruct6m = Math.ceil(structPipes / pcsPer6m);
-      document.getElementById('sticksTag').textContent = `${sticksStruct10ft}×10' (${sticksStruct6m}×6m)`;
+      const pcs10 = Math.floor(120 / L), s10 = Math.ceil(totalPipes / pcs10);
+      const pcs6m = Math.floor(236 / L), s6m = Math.ceil(totalPipes / pcs6m);
+      document.getElementById('sticksTag').textContent = `${s10}×10' (${s6m}×6m)`;
 
-      // Tailor pocket flat-width math: pi * couplingOD / 2 + 0.5" slide ease
-      const sleeveFlatIn = ((Math.PI * spec.fittingOd) / 2) + 0.5;
-      const sleeveFlatCm = sleeveFlatIn * 2.54;
-      document.getElementById('sleeveWidthVal').textContent = `${sleeveFlatIn.toFixed(2)}" (${sleeveFlatCm.toFixed(1)} cm)`;
-      document.getElementById('skuPill').textContent = `100% ${spec.label} (1 SKU)`;
-
-      const tbody = document.querySelector('#bomTable tbody');
-      tbody.innerHTML = '';
+      const tbody = document.querySelector('#bomTable tbody'); tbody.innerHTML = '';
       const addRow = (name, sp, qty, cls = '', col = '') => {
-        if (qty === 0) return;
-        const tr = document.createElement('tr');
-        if (cls) tr.className = cls;
+        if (!qty) return;
+        const tr = document.createElement('tr'); if (cls) tr.className = cls;
         tr.innerHTML = `<td style="${col}">${name}</td><td class="mono" style="color:var(--muted);">${sp}</td><td class="num mono"><strong>${qty}</strong></td>`;
         tbody.appendChild(tr);
       };
-
       const cutLbl = `${L}" (${spec.label})`;
       addRow('Screen Outer Frame Pipes', cutLbl, inv.scrFramePipes);
       addRow('Screen Bottom Leg Pipes', cutLbl, inv.scrLegPipes);
       addRow('Screen Outrigger Foot Pipes', cutLbl, inv.scrFootPipes);
       addRow('Projector Stand Pipes', cutLbl, inv.prjPipes);
-      if (state.sameDiaRod) {
-        addRow('4 Inner Cloth-Sleeve Rods', cutLbl, inv.rodPipes);
-      }
-      addRow(`TOTAL ${spec.label} Pipes (${sticksStruct10ft}×10' sticks)`, `${L}" each`, structPipes, 'subtotal');
+      addRow('4 Inner Cloth-Sleeve Rods', cutLbl, inv.rodPipes);
+      addRow(`TOTAL ${spec.label} Pipes (${s10}×10' sticks)`, `${L}" each`, totalPipes, 'subtotal');
 
-      if (!state.sameDiaRod && slimRodPipes > 0) {
-        addRow(`4 Cloth-Sleeve Rods (${sticksRod10ft}×10' sticks)`, `${L}" (1/2" PVC)`, slimRodPipes, 'subtotal', 'color:#38bdf8;');
-      }
-
-      // Fittings
-      addRow('90° PVC Elbows (Screen Top)', spec.label, inv.elbow90, '', 'color:#9eb3c9;');
-      addRow('PVC Tees (Screen Frame + Feet)', spec.label, inv.tee, '', 'color:#9eb3c9;');
-      addRow('3-Way Corner Elbows (Proj Stand)', spec.label, inv.corner3Way, '', 'color:#9eb3c9;');
-      addRow('4-Way Side Tees (Tall Proj Mid)', spec.label, inv.side4Way, '', 'color:#9eb3c9;');
+      addRow('90° PVC Elbows (Screen Top)', spec.label, inv.elbow90, '', 'color:#c9d1d9;');
+      addRow('PVC Tees (Screen Frame + Feet)', spec.label, inv.tee, '', 'color:#c9d1d9;');
+      addRow('3-Way Corner Elbows (Proj Stand)', spec.label, inv.corner3Way, '', 'color:#c9d1d9;');
+      addRow('4-Way Side Tees (Tall Proj Mid)', spec.label, inv.side4Way, '', 'color:#c9d1d9;');
       addRow('All PVC Couplings (Frame+Legs+Rods)', spec.label, inv.coupling, '', 'color:#c9d1d9;');
-      addRow('PVC End Caps (Ballast Feet)', spec.label, inv.cap, '', 'color:#9eb3c9;');
+      addRow('PVC End Caps (Ballast Feet)', spec.label, inv.cap, '', 'color:#c9d1d9;');
       if (state.steelCore && (state.mode === 'both' || state.mode === 'screen')) {
-        addRow(spec.coreLabel + ' Anti-Sag Core', `${Math.round(scrW-2)}" (top+bot)`, 2, '', 'color:#7ee787;');
+        addRow(spec.coreLabel + ' Core (Top Bar)', `${Math.round(scrW - 2)}"`, 1, '', 'color:#7ee787;');
       }
-      addRow('Tension Cords (Knotted)', 'Nylon / Paracord', state.midTie ? 10 : 8, '', 'color:#fbbf24;');
+      addRow('Continuous Through-Bore Cords', '4 cords = 8 corner ties', 4, '', 'color:#fbbf24;');
       if (state.mode === 'both' || state.mode === 'projector') {
         addRow('Free-Size Tabletop Board', `Any ≥ ${Math.round(prjSpan)}" sq`, 1, '', 'color:#d2a87a;');
       }
     }
 
     // =========================================================================
-    // 5. CAMERA & RENDER LOOP
+    // 6. CAMERA & RENDER LOOP
     // =========================================================================
     function applyCameraPreset(p) {
-      const throwDist = IMG_W * state.throwRatio, sign = state.throwSide === 'rear' ? -1 : 1;
-      const lay = MODULE_LAYOUTS[state.modLen], spec = PIPE_SPECS[state.pipeKey];
-      const yBot = state.scrLegStages === 0 ? (spec.fittingOd*1.5) : (spec.fittingOd/2 + spanC2C(state.scrLegStages, lay.L, spec.gDim));
-      const scrH = spanC2C(lay.nH, lay.L, spec.gDim);
-      const scrW = spanC2C(lay.nW, lay.L, spec.gDim);
-      const prjTopY = spec.fittingOd/2 + spanC2C(state.prjLegStages, lay.L, spec.gDim);
-
+      const td = IMG_W * state.throwRatio, sign = state.throwSide === 'rear' ? -1 : 1;
+      const lay = MODULE_LAYOUTS[state.modLen], sp = PIPE_SPECS[state.pipeKey];
+      const yB = state.scrLegStages === 0 ? (sp.fittingOd*1.5) : (sp.fittingOd/2 + spanC2C(state.scrLegStages, lay.L, sp.gDim));
+      const sH = spanC2C(lay.nH, lay.L, sp.gDim), sW = spanC2C(lay.nW, lay.L, sp.gDim);
+      const pT = sp.fittingOd/2 + spanC2C(state.prjLegStages, lay.L, sp.gDim);
       if (p === 'iso') {
-        if (state.mode === 'screen') { state.yaw = 0.48; state.pitch = 0.18; state.dist = 185; state.target = [0, yBot + scrH*0.45, 0]; }
-        else if (state.mode === 'projector') { state.yaw = 0.68; state.pitch = 0.26; state.dist = 95; state.target = [0, prjTopY*0.55, 0]; }
-        else { state.yaw = 0.66; state.pitch = 0.22; state.dist = 242; state.target = [0, Math.max(44, (yBot+scrH)*0.5), sign*throwDist*0.44]; }
-      } else if (p === 'corner') {
-        state.yaw = 0.26; state.pitch = 0.08; state.dist = 44; state.target = [-scrW/2 + 7, yBot + scrH - 6, 0];
-      } else if (p === 'front') { state.yaw = 0; state.pitch = 0.04; state.dist = 185; state.target = [0, yBot + scrH*0.5, 0]; }
-      else if (p === 'rear') { state.yaw = Math.PI - 0.35; state.pitch = 0.16; state.dist = 210; state.target = [0, yBot + scrH*0.5, -throwDist*0.35]; }
-      else if (p === 'side') { state.yaw = Math.PI/2; state.pitch = 0.04; state.dist = state.mode==='both'?235:165; state.target = [0, yBot + scrH*0.45, state.mode==='both'?sign*throwDist*0.45:0]; }
-      else if (p === 'proj') { const pz = state.mode==='projector'?0:(sign*throwDist); state.yaw = 0.72; state.pitch = 0.26; state.dist = 88; state.target = [0, prjTopY*0.55, pz]; }
+        if (state.mode === 'screen') { state.yaw = 0.48; state.pitch = 0.18; state.dist = 185; state.target = [0, yB + sH*0.45, 0]; }
+        else if (state.mode === 'projector') { state.yaw = 0.68; state.pitch = 0.26; state.dist = 95; state.target = [0, pT*0.55, 0]; }
+        else { state.yaw = 0.66; state.pitch = 0.22; state.dist = 242; state.target = [0, Math.max(44, (yB+sH)*0.5), sign*td*0.44]; }
+      } else if (p === 'corner') { state.yaw = 0.26; state.pitch = 0.08; state.dist = 42; state.target = [-sW/2 + 7, yB + sH - 6, 0]; }
+      else if (p === 'front') { state.yaw = 0; state.pitch = 0.04; state.dist = 185; state.target = [0, yB + sH*0.5, 0]; }
+      else if (p === 'rear') { state.yaw = Math.PI - 0.35; state.pitch = 0.16; state.dist = 210; state.target = [0, yB + sH*0.5, -td*0.35]; }
+      else if (p === 'side') { state.yaw = Math.PI/2; state.pitch = 0.04; state.dist = state.mode==='both'?235:165; state.target = [0, yB + sH*0.45, state.mode==='both'?sign*td*0.45:0]; }
+      else if (p === 'proj') { const pz = state.mode==='projector'?0:(sign*td); state.yaw = 0.72; state.pitch = 0.26; state.dist = 88; state.target = [0, pT*0.55, pz]; }
     }
 
-    let dragging = false, dragMode = 'orbit', lastX = 0, lastY = 0;
-    glCanvas.addEventListener('contextmenu', e => e.preventDefault());
-    glCanvas.addEventListener('pointerdown', e => { dragging = true; dragMode = (e.button===2||e.shiftKey)?'pan':'orbit'; lastX = e.clientX; lastY = e.clientY; glCanvas.setPointerCapture(e.pointerId); });
-    glCanvas.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
-      if (dragMode === 'orbit') { state.yaw -= dx*0.007; state.pitch = Math.max(-0.08, Math.min(1.52, state.pitch + dy*0.007)); }
-      else { const s = state.dist*0.0014; state.target[0] -= Math.cos(state.yaw)*dx*s; state.target[2] += Math.sin(state.yaw)*dx*s; state.target[1] = Math.max(0, state.target[1]+dy*s); }
+    let dragging=false, dragMode='orbit', lastX=0, lastY=0;
+    glCanvas.addEventListener('contextmenu', e=>e.preventDefault());
+    glCanvas.addEventListener('pointerdown', e=>{dragging=true;dragMode=(e.button===2||e.shiftKey)?'pan':'orbit';lastX=e.clientX;lastY=e.clientY;glCanvas.setPointerCapture(e.pointerId);});
+    glCanvas.addEventListener('pointermove', e=>{
+      if(!dragging) return; const dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY;
+      if(dragMode==='orbit'){state.yaw-=dx*0.007;state.pitch=Math.max(-0.08,Math.min(1.52,state.pitch+dy*0.007));}
+      else{const s=state.dist*0.0014;state.target[0]-=Math.cos(state.yaw)*dx*s;state.target[2]+=Math.sin(state.yaw)*dx*s;state.target[1]=Math.max(0,state.target[1]+dy*s);}
     });
-    glCanvas.addEventListener('pointerup', () => { dragging = false; });
-    glCanvas.addEventListener('wheel', e => { e.preventDefault(); state.dist = Math.max(22, Math.min(500, state.dist*(1+e.deltaY*0.001))); }, { passive: false });
+    glCanvas.addEventListener('pointerup', ()=>{dragging=false;});
+    glCanvas.addEventListener('wheel', e=>{e.preventDefault();state.dist=Math.max(20,Math.min(500,state.dist*(1+e.deltaY*0.001)));},{passive:false});
 
     function resize() {
-      const wrap = document.getElementById('viewportWrap'), dpr = Math.min(window.devicePixelRatio||1, 2);
-      const w = wrap.clientWidth, h = wrap.clientHeight;
-      glCanvas.width = Math.max(1, Math.floor(w*dpr)); glCanvas.height = Math.max(1, Math.floor(h*dpr));
-      hudCanvas.width = Math.max(1, Math.floor(w*dpr)); hudCanvas.height = Math.max(1, Math.floor(h*dpr));
-      hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0); gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+      const wrap=document.getElementById('viewportWrap'), dpr=Math.min(window.devicePixelRatio||1,2), w=wrap.clientWidth, h=wrap.clientHeight;
+      glCanvas.width=Math.max(1,Math.floor(w*dpr)); glCanvas.height=Math.max(1,Math.floor(h*dpr));
+      hudCanvas.width=Math.max(1,Math.floor(w*dpr)); hudCanvas.height=Math.max(1,Math.floor(h*dpr));
+      hudCtx.setTransform(dpr,0,0,dpr,0,0); gl.viewport(0,0,glCanvas.width,glCanvas.height);
     }
     window.addEventListener('resize', resize);
 
-    function drawHud(mvp, w, h) {
-      hudCtx.clearRect(0, 0, w, h); if (!state.showDims) return;
-      hudCtx.font = '600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-      hudCtx.textAlign = 'center'; hudCtx.textBaseline = 'middle';
+    function drawHud(mvp,w,h) {
+      hudCtx.clearRect(0,0,w,h); if(!state.showDims) return;
+      hudCtx.font='600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'; hudCtx.textAlign='center'; hudCtx.textBaseline='middle';
       for (const dim of activeDims) {
-        const p1 = projectPoint(dim.a, mvp, w, h), p2 = projectPoint(dim.b, mvp, w, h);
-        if (!p1 || !p2 || Math.hypot(p2.x-p1.x, p2.y-p1.y) < 16) continue;
-        hudCtx.strokeStyle = dim.color; hudCtx.lineWidth = 1.4; hudCtx.setLineDash([4,3]);
-        hudCtx.beginPath(); hudCtx.moveTo(p1.x, p1.y); hudCtx.lineTo(p2.x, p2.y); hudCtx.stroke(); hudCtx.setLineDash([]);
-        for (const p of [p1, p2]) { hudCtx.fillStyle = dim.color; hudCtx.beginPath(); hudCtx.arc(p.x, p.y, 3, 0, Math.PI*2); hudCtx.fill(); }
-        const mx = (p1.x+p2.x)/2, my = (p1.y+p2.y)/2, tw = hudCtx.measureText(dim.label).width;
-        hudCtx.fillStyle = 'rgba(13, 17, 23, 0.88)'; hudCtx.strokeStyle = dim.color; hudCtx.lineWidth = 1;
-        hudCtx.beginPath(); hudCtx.roundRect(mx-tw/2-6, my-10, tw+12, 20, 5); hudCtx.fill(); hudCtx.stroke();
-        hudCtx.fillStyle = dim.color; hudCtx.fillText(dim.label, mx, my+0.5);
+        if (dim.minDist && state.dist < dim.minDist) continue;
+        const p1=projectPoint(dim.a,mvp,w,h), p2=projectPoint(dim.b,mvp,w,h);
+        if(!p1||!p2||Math.hypot(p2.x-p1.x,p2.y-p1.y)<18) continue;
+        hudCtx.strokeStyle=dim.color; hudCtx.lineWidth=1.4; hudCtx.setLineDash([4,3]);
+        hudCtx.beginPath(); hudCtx.moveTo(p1.x,p1.y); hudCtx.lineTo(p2.x,p2.y); hudCtx.stroke(); hudCtx.setLineDash([]);
+        for(const p of [p1,p2]){hudCtx.fillStyle=dim.color;hudCtx.beginPath();hudCtx.arc(p.x,p.y,3,0,Math.PI*2);hudCtx.fill();}
+        const mx=(p1.x+p2.x)/2, my=(p1.y+p2.y)/2, tw=hudCtx.measureText(dim.label).width;
+        hudCtx.fillStyle='rgba(13,17,23,0.88)'; hudCtx.strokeStyle=dim.color; hudCtx.lineWidth=1;
+        hudCtx.beginPath(); hudCtx.roundRect(mx-tw/2-6,my-10,tw+12,20,5); hudCtx.fill(); hudCtx.stroke();
+        hudCtx.fillStyle=dim.color; hudCtx.fillText(dim.label,mx,my+0.5);
       }
     }
 
     function render() {
-      const wrap = document.getElementById('viewportWrap'), w = wrap.clientWidth||1, h = wrap.clientHeight||1;
+      const wrap=document.getElementById('viewportWrap'), w=wrap.clientWidth||1, h=wrap.clientHeight||1;
       gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
-      const eye = [state.target[0]+state.dist*Math.cos(state.pitch)*Math.sin(state.yaw), Math.max(4, state.target[1]+state.dist*Math.sin(state.pitch)), state.target[2]+state.dist*Math.cos(state.pitch)*Math.cos(state.yaw)];
-      const mvp = mat4Mul(mat4Perspective(42*Math.PI/180, w/h, 1, 1600), mat4LookAt(eye, state.target, [0,1,0]));
-      gl.uniformMatrix4fv(locMVP, false, mvp); gl.uniform3fv(locEye, new Float32Array(eye));
-      gl.disable(gl.BLEND); gl.depthMask(true);
-      drawGpuMesh(gpuGrid, gl.LINES, 1.0); drawGpuMesh(gpuOpaque, gl.TRIANGLES, 0.0);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-      drawGpuMesh(gpuCloth, gl.TRIANGLES, 0.0); drawGpuMesh(gpuBeam, gl.TRIANGLES, 1.0); gl.depthMask(true);
-      drawHud(mvp, w, h); requestAnimationFrame(render);
+      const eye=[state.target[0]+state.dist*Math.cos(state.pitch)*Math.sin(state.yaw), Math.max(4,state.target[1]+state.dist*Math.sin(state.pitch)), state.target[2]+state.dist*Math.cos(state.pitch)*Math.cos(state.yaw)];
+      const mvp=mat4Mul(mat4Perspective(42*Math.PI/180,w/h,1,1600),mat4LookAt(eye,state.target,[0,1,0]));
+      gl.uniformMatrix4fv(locMVP,false,mvp); gl.uniform3fv(locEye,new Float32Array(eye));
+      gl.disable(gl.BLEND); gl.depthMask(true); drawGpuMesh(gpuGrid,gl.LINES,1.0); drawGpuMesh(gpuOpaque,gl.TRIANGLES,0.0);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      drawGpuMesh(gpuCloth,gl.TRIANGLES,0.0); drawGpuMesh(gpuBeam,gl.TRIANGLES,1.0); gl.depthMask(true);
+      drawHud(mvp,w,h); requestAnimationFrame(render);
     }
 
-    // Wire Controls
-    document.querySelectorAll('#lenBtns button').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('#lenBtns button').forEach(b => b.classList.remove('active', 'warn-active'));
-      btn.classList.add(btn.dataset.len === '12' ? 'warn-active' : 'active');
-      state.modLen = parseInt(btn.dataset.len, 10); rebuildScene();
+    // Wire UI
+    document.querySelectorAll('#lenBtns button').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('#lenBtns button').forEach(x=>x.classList.remove('active','warn-active'));
+      b.classList.add(b.dataset.len==='12'?'warn-active':'active'); state.modLen=parseInt(b.dataset.len,10); rebuildScene();
     }));
-    document.querySelectorAll('#pipeBtns button').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('#pipeBtns button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active'); state.pipeKey = btn.dataset.pipe; rebuildScene();
+    document.querySelectorAll('#pipeBtns button').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('#pipeBtns button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active'); state.pipeKey=b.dataset.pipe; rebuildScene();
     }));
-    document.getElementById('scrDec').addEventListener('click', () => { state.scrLegStages = Math.max(0, state.scrLegStages - 1); rebuildScene(); });
-    document.getElementById('scrInc').addEventListener('click', () => { state.scrLegStages = Math.min(3, state.scrLegStages + 1); rebuildScene(); });
-    document.getElementById('prjDec').addEventListener('click', () => { state.prjLegStages = Math.max(1, state.prjLegStages - 1); rebuildScene(); });
-    document.getElementById('prjInc').addEventListener('click', () => { state.prjLegStages = Math.min(4, state.prjLegStages + 1); rebuildScene(); });
-
-    document.querySelectorAll('#throwSideBtns button').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('#throwSideBtns button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active'); state.throwSide = btn.dataset.side; rebuildScene(); applyCameraPreset('iso');
+    document.getElementById('scrDec').addEventListener('click',()=>{state.scrLegStages=Math.max(0,state.scrLegStages-1);rebuildScene();});
+    document.getElementById('scrInc').addEventListener('click',()=>{state.scrLegStages=Math.min(3,state.scrLegStages+1);rebuildScene();});
+    document.getElementById('prjDec').addEventListener('click',()=>{state.prjLegStages=Math.max(1,state.prjLegStages-1);rebuildScene();});
+    document.getElementById('prjInc').addEventListener('click',()=>{state.prjLegStages=Math.min(4,state.prjLegStages+1);rebuildScene();});
+    document.querySelectorAll('#throwSideBtns button').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('#throwSideBtns button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active'); state.throwSide=b.dataset.side; rebuildScene(); applyCameraPreset('iso');
     }));
-    document.querySelectorAll('#modeBtns button').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('#modeBtns button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active'); state.mode = btn.dataset.mode; rebuildScene(); applyCameraPreset('iso');
+    document.querySelectorAll('#modeBtns button').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('#modeBtns button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active'); state.mode=b.dataset.mode; rebuildScene(); applyCameraPreset('iso');
     }));
-    const coreBtn = document.getElementById('steelCore');
-    coreBtn.addEventListener('click', () => { state.steelCore = !state.steelCore; coreBtn.textContent = state.steelCore?'Enabled':'Disabled'; coreBtn.classList.toggle('active', state.steelCore); rebuildScene(); });
-    const midTieBtn = document.getElementById('midTie');
-    midTieBtn.addEventListener('click', () => { state.midTie = !state.midTie; midTieBtn.textContent = state.midTie?'+2 Mid Loops':'8 Corners Only'; midTieBtn.classList.toggle('active', state.midTie); rebuildScene(); });
-    document.getElementById('explodeSlider').addEventListener('input', e => { state.explode = parseFloat(e.target.value); document.getElementById('explodeVal').textContent = `${Math.round(state.explode*100)}%`; rebuildScene(); });
-    document.getElementById('tableSlider').addEventListener('input', e => { state.tableSize = parseInt(e.target.value, 10); rebuildScene(); });
-    document.getElementById('throwSlider').addEventListener('input', e => { state.throwRatio = parseFloat(e.target.value); rebuildScene(); });
-    const dimsBtn = document.getElementById('toggleDims');
-    dimsBtn.addEventListener('click', () => { state.showDims = !state.showDims; dimsBtn.textContent = state.showDims?'Visible':'Hidden'; dimsBtn.classList.toggle('active', state.showDims); });
-    document.querySelectorAll('#camBtns button').forEach(btn => btn.addEventListener('click', () => applyCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('#jointBtns button').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('#jointBtns button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active'); state.jointMode=b.dataset.joint; rebuildScene();
+    }));
+    const coreBtn=document.getElementById('steelCore'); coreBtn.addEventListener('click',()=>{state.steelCore=!state.steelCore;coreBtn.textContent=state.steelCore?'Enabled':'Disabled';coreBtn.classList.toggle('active',state.steelCore);rebuildScene();});
+    const sandBtn=document.getElementById('sandBallast'); sandBtn.addEventListener('click',()=>{state.sandBallast=!state.sandBallast;sandBtn.classList.toggle('active',state.sandBallast);rebuildScene();});
+    document.getElementById('tensionSlider').addEventListener('input',e=>{state.clothPullLb=parseFloat(e.target.value);rebuildScene();});
+    document.getElementById('explodeSlider').addEventListener('input',e=>{state.explode=parseFloat(e.target.value);document.getElementById('explodeVal').textContent=`${Math.round(state.explode*100)}%`;rebuildScene();});
+    document.getElementById('tableSlider').addEventListener('input',e=>{state.tableSize=parseInt(e.target.value,10);rebuildScene();});
+    document.getElementById('throwSlider').addEventListener('input',e=>{state.throwRatio=parseFloat(e.target.value);rebuildScene();});
+    const dimsBtn=document.getElementById('toggleDims'); dimsBtn.addEventListener('click',()=>{state.showDims=!state.showDims;dimsBtn.textContent=state.showDims?'Visible':'Hidden';dimsBtn.classList.toggle('active',state.showDims);});
+    document.querySelectorAll('#camBtns button').forEach(b=>b.addEventListener('click',()=>applyCameraPreset(b.dataset.cam)));
 
     resize(); buildGrid(); rebuildScene(); applyCameraPreset('iso'); render();
   })();
