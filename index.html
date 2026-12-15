@@ -312,10 +312,10 @@
       </div>
 
       <div class="vp-legend">
-        <span><span class="dot" style="background:#f5f7fa;border:1px solid #6e7681;"></span>All White PVC Pipes (Same 1 SKU — Frame, Stand &amp; 4 Cloth Rods)</span>
-        <span><span class="dot" style="background:#dce2ea;"></span>White PVC Elbows / Tees / Couplings</span>
-        <span><span class="dot" style="background:#f59e0b;"></span>8 Corner Tension Threads (4 Continuous Through-Cords)</span>
-        <span><span class="dot" style="background:#8f6b47;"></span>Free-Size Tabletop</span>
+        <span><span class="dot" style="background:#f5f7fa;border:1px solid #6e7681;"></span>All White PVC Pipes (Same 1 SKU — 58 pcs)</span>
+        <span><span class="dot" style="background:#dce2ea;"></span>White PVC Fittings</span>
+        <span><span class="dot" style="background:#94a3b8;border:1px solid #cbd5e1;"></span>4 × M6 (1/4") Stainless Corner Eye-Bolts</span>
+        <span><span class="dot" style="background:#f59e0b;"></span>4 Through-Bore Cords (8 Corner Ties)</span>
       </div>
 
       <div class="vp-help">Left-drag: Orbit · Scroll: Zoom · Right-drag / Shift+drag: Pan</div>
@@ -563,6 +563,7 @@
     const COL_BORE    = [0.22, 0.25, 0.30, 1.0]; // dark hollow bore inside open PVC rod ends
     const COL_FITTING = [0.85, 0.88, 0.92, 1.0];
     const COL_COUPLE  = [0.82, 0.86, 0.90, 1.0];
+    const COL_STEEL   = [0.64, 0.70, 0.78, 1.0]; // 304 stainless steel corner eye-bolt & washer
     const COL_CORD    = [0.95, 0.60, 0.08, 1.0];
     const COL_KNOT    = [0.99, 0.76, 0.18, 1.0];
     const COL_WOOD    = [0.56, 0.42, 0.28, 1.0];
@@ -650,33 +651,45 @@
       function add3Way(p,d1,d2,d3,ev){ const c=V3.add(p,V3.scale(ev,ex*11)); opaque.addSphere(c,rFit*1.08,COL_FITTING,8,12); opaque.addCylinder(c,V3.add(c,V3.scale(d1,2.1)),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(d2,2.1)),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(d3,2.1)),rFit,COL_FITTING,14); inv.corner3Way++; }
       function add4Way(p,dX,dZ,ev){ const c=V3.add(p,V3.scale(ev,ex*11)); opaque.addSphere(c,rFit*1.08,COL_FITTING,8,12); opaque.addCylinder(V3.sub(c,[0,2.1,0]),V3.add(c,[0,2.1,0]),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(dX,2.1)),rFit,COL_FITTING,14); opaque.addCylinder(c,V3.add(c,V3.scale(dZ,2.1)),rFit,COL_FITTING,14); inv.side4Way++; }
       function addCap(p,d,ev){ const c=V3.add(p,V3.scale(ev,ex*13)); opaque.addCylinder(V3.sub(c,V3.scale(d,0.9)),V3.add(c,V3.scale(d,0.8)),rFit,COL_FITTING,14); opaque.addSphere(V3.add(c,V3.scale(d,0.8)),rFit*0.96,COL_FITTING,6,12); inv.cap++; }
-      function addCornerLockWrap(cornerPos, sx, sy) {
-        // Real 3D diagonal rope wrap looped around the outer back of the 90° elbow / tee crotch (positive zero-slip lock!)
-        const u = [sx * 0.7071, sy * 0.7071, 0]; // outward diagonal toward back of elbow/tee
-        const v = [0, 0, 1];                     // front-to-back axis
-        const R = rFit * 1.15;
-        const segs = 12;
-        const pts = [];
+      function addCornerEyeBolt(cornerPos, sx, sy) {
+        // Real 1/4" (M6) 304 Stainless Closed Eye-Bolt bolted at 45° through the inner crotch wall of the PVC corner fitting!
+        // Nut & washer sit inside the empty fitting center cavity (zero interference with dry-fit pipes; zero drilling on any of the 58 pipes!).
+        // Closed steel O-ring provides 100% 3D mechanical capture (zero X, Y, or Z slip/roll-off!).
+        const inDir = [-sx * 0.7071, -sy * 0.7071, 0]; // inward 45° toward cloth corner
+        const perpXY = [sy * 0.7071, -sx * 0.7071, 0]; // orthogonal vector in XY plane for the O-ring
+        const pWall = V3.add(cornerPos, V3.scale(inDir, rFit * 0.76));
+        const pWasherOut = V3.add(pWall, V3.scale(inDir, 0.16));
+        const pShankEnd = V3.add(pWasherOut, V3.scale(inDir, 0.48));
+        const ringR = 0.54;
+        const pRingCenter = V3.add(pShankEnd, V3.scale(inDir, ringR));
+
+        // 1. Wide stainless fender washer seated flush against the inner PVC crotch wall
+        opaque.addCylinder(pWall, pWasherOut, 0.46, COL_STEEL, 16);
+        // 2. Threaded stainless eye-bolt shank (1/4" / M6)
+        opaque.addCylinder(pWasherOut, pShankEnd, 0.16, COL_STEEL, 12);
+        // 3. Closed Stainless Eye-Ring (torus built from 14 segments in the XY plane)
+        const segs = 14;
+        const ringPts = [];
         for (let k = 0; k < segs; k++) {
           const ang = (k / segs) * Math.PI * 2;
           const ca = Math.cos(ang), sa = Math.sin(ang);
-          pts.push([
-            cornerPos[0] + u[0] * R * ca + v[0] * R * sa,
-            cornerPos[1] + u[1] * R * ca + v[1] * R * sa,
-            cornerPos[2] + u[2] * R * ca + v[2] * R * sa
+          ringPts.push([
+            pRingCenter[0] + inDir[0] * ringR * ca + perpXY[0] * ringR * sa,
+            pRingCenter[1] + inDir[1] * ringR * ca + perpXY[1] * ringR * sa,
+            pRingCenter[2]
           ]);
         }
         for (let k = 0; k < segs; k++) {
-          opaque.addCylinder(pts[k], pts[(k + 1) % segs], 0.24, COL_KNOT, 8, false);
+          opaque.addCylinder(ringPts[k], ringPts[(k + 1) % segs], 0.15, COL_STEEL, 8, false);
         }
-        // Inner crotch knot point facing the screen cloth
-        const crotchPt = [cornerPos[0] - u[0] * R, cornerPos[1] - u[1] * R, cornerPos[2]];
-        opaque.addSphere(crotchPt, 0.44, COL_KNOT, 7, 10);
-        return crotchPt;
+        // Exact tie point on the inward apex of the closed stainless O-ring
+        const tiePt = V3.add(pRingCenter, V3.scale(inDir, ringR));
+        opaque.addSphere(tiePt, 0.34, COL_KNOT, 7, 10);
+        return tiePt;
       }
-      function addCornerCord(pBoreExit, crotchPt) {
-        // Continuous through-cord exits the hollow pipe bore center straight to the trapped corner-fitting wrap!
-        opaque.addCylinder(pBoreExit, crotchPt, 0.22, COL_CORD, 10);
+      function addCornerCord(pBoreExit, tiePt) {
+        // Continuous through-cord exits the hollow pipe bore straight into the closed stainless steel eye-ring!
+        opaque.addCylinder(pBoreExit, tiePt, 0.22, COL_CORD, 10);
       }
 
       const showScreen = state.mode === 'both' || state.mode === 'screen';
@@ -740,12 +753,12 @@
             // Corner fitting position (follows elbow/tee explode offset!)
             const fitEx = sy === 1 ? [sx, 1, 0] : [sx, -0.2, 0];
             const cornerPos = V3.add([sx * sHalfW, yOut, 0], V3.scale(fitEx, ex * 11));
-            const crotchPt = addCornerLockWrap(cornerPos, sx, sy);
+            const eyeTiePt = addCornerEyeBolt(cornerPos, sx, sy);
 
-            // Cord 1: Exits hollow bore of horizontal rod end -> locked directly to corner elbow/tee wrap
-            addCornerCord(V3.add([sx * rodHalfH, yRodH, 0], rHEx), crotchPt);
-            // Cord 2: Exits hollow bore of vertical rod end -> locked directly to corner elbow/tee wrap
-            addCornerCord(V3.add([xRodV, scrCenterY + sy * rodHalfV, 0], rVEx), crotchPt);
+            // Cord 1: Exits hollow bore of horizontal rod end -> tied into closed stainless eye-bolt ring
+            addCornerCord(V3.add([sx * rodHalfH, yRodH, 0], rHEx), eyeTiePt);
+            // Cord 2: Exits hollow bore of vertical rod end -> tied into closed stainless eye-bolt ring
+            addCornerCord(V3.add([xRodV, scrCenterY + sy * rodHalfV, 0], rVEx), eyeTiePt);
           }
         }
 
@@ -885,7 +898,7 @@
         alertBox.innerHTML = `<strong>Top Cloth Rod (${phys.topRodSag.toFixed(2)}" ↓):</strong> Tied at the 4 corner fittings across ${rodLen(lay.rodHN,L).toFixed(0)}", ${spec.label} bends under gravity + ${state.clothPullLb.toFixed(1)} lb pull. Use <strong>1-1/4" or 1-1/2" PVC</strong> (or pin couplings). <em>Through-bore cords keep couplings compressed!</em>`;
       } else {
         badge.textContent = 'Physics Verified';
-        alertBox.innerHTML = `<strong>Zero-Slip Corner-Fitting Lock (d = 0):</strong> Both cords at each corner wrap over the <strong>90° Elbow / Tee crotch</strong> (mechanically trapped, cannot slide on smooth PVC, zero point-load bending on top bar). Outer sag <strong>${phys.outerTopSag.toFixed(2)}"</strong>, top rod <strong>${phys.topRodSag.toFixed(2)}"</strong>, bottom rod <strong>${Math.abs(phys.botRodDeflUp).toFixed(2)}"</strong>. Tip ${phys.tipAngleScrDeg.toFixed(1)}° (${phys.maxWindMph.toFixed(0)} mph breeze limit).`;
+        alertBox.innerHTML = `<strong>3D Zero-Slip Stainless Eye-Bolt Anchors (d = 0):</strong> 4 × <code>M6 (1/4")</code> closed eye-bolts mounted at 45° through the inner crotch of the 4 corner fittings (nut sits inside empty fitting cavity — zero pipe drilling, zero X/Y/Z roll-off). Outer sag <strong>${phys.outerTopSag.toFixed(2)}"</strong>, top rod <strong>${phys.topRodSag.toFixed(2)}"</strong>, bottom rod <strong>${Math.abs(phys.botRodDeflUp).toFixed(2)}"</strong>.`;
       }
 
       const pcs10 = Math.floor(120 / L), s10 = Math.ceil(totalPipes / pcs10);
@@ -915,6 +928,9 @@
       addRow('PVC End Caps (Ballast Feet)', spec.label, inv.cap, '', 'color:#c9d1d9;');
       if (state.steelCore && (state.mode === 'both' || state.mode === 'screen')) {
         addRow(spec.coreLabel + ' Core (Top Bar)', `${Math.round(scrW - 2)}"`, 1, '', 'color:#7ee787;');
+      }
+      if (state.mode === 'both' || state.mode === 'screen') {
+        addRow('Corner Eye-Bolts + Washers + Locknuts', 'M6 (1/4") × 1" SS', 4, '', 'color:#cbd5e1;');
       }
       addRow('Continuous Through-Bore Cords', '4 cords = 8 corner ties', 4, '', 'color:#fbbf24;');
       if (state.mode === 'both' || state.mode === 'projector') {

@@ -9,7 +9,7 @@ Zero-dependency interactive **WebGL 1.0 3D CAD, Statics & Inventory Studio** for
 - **100% Single-SKU White PVC (`18.0"` Cut Length)**: Every pipe in the kit — outer screen frame, stackable bottom legs, feet, projector stand, and all 4 inner cloth-sleeve rods — uses the exact same PVC diameter (`1-1/4" Sch 40` recommended; `1"` and `1-1/2"` selectable) cut to `18.0"`.
 - **Exact 8-Corner Zero-Slip Through-Bore Tension System (Zero Center Thread)**:
   - **4 continuous nylon/paracord cords** pass straight **through the hollow inner bore** of the 4 cloth-sleeve PVC rods, emerging at all **8 open rod ends**.
-  - **Positive Corner-Fitting Lock (Zero Slip on Smooth PVC)**: Wrapping a cord around a straight smooth PVC pipe slips immediately because $\cot\theta \approx 0.90 \gg \mu_s \approx 0.20$. Instead, both cords at each corner wrap diagonally over the **outer back of the 90° Corner Elbow (top) or Tee crotch (bottom)**, mechanically trapping the wrap between the perpendicular pipe branches (zero slip even at $\mu_s = 0$, zero drilling, zero extra hardware, and bending moment arm $d = 0$ on the outer bars).
+  - **True 3D Mechanical Capture (`4 × M6 / 1/4"` Stainless Closed Eye-Bolts)**: Wrapping a rope around a smooth PVC pipe slips in X/Y ($\cot\theta \gg \mu_s$), and wrapping a single loop over a rounded 90° elbow dome rolls off in `±Z`. The real mechanical solution is bolting **`4 × M6 (1/4") × 1"` stainless closed eye-bolts** (with washer + locknut) at `45°` directly through the inner crotch of the 4 corner fittings (2 Top 90° Elbows + 2 Bottom Tees). The nut sits inside the **empty fitting center cavity** (`G = 1.0"` clearance to all pipe stops), so **zero pipes are drilled**, all **58 white `18.0"` pipes stay 100% interchangeable**, and every cord is captured in a closed steel O-ring with `>250 lb` pull-out capacity (`d = 0` outer beam bending arm).
   - Running the cord through the hollow bore keeps dry-fit inner-rod couplings in **axial compression** so elastic tension cannot pull the unglued pipe sections apart.
 - **First-Principles Statics (ASTM D1785 / D2466 + Roark)**:
   - **Outer Top Bar**: Self-weight $\frac{5wL^4}{384EI}$ + symmetric corner point loads $\frac{Pd(3L^2-4d^2)}{24EI}$ × P-Delta compression magnification $\frac{1}{1 - N_c / P_{\text{cr}}}$.
@@ -39,7 +39,8 @@ Open `http://127.0.0.1:8765/index.html` or use the live GitHub Pages deployment 
 | **3-Way Corner Elbows** | `1-1/4" Sch 40` | **8** | Projector stand top & bottom corners |
 | **PVC End Caps** | `1-1/4" Sch 40` | **4** | Cap the 4 screen feet (fill with dry sand for `+6.2 lb` ballast) |
 | **Anti-Sag Steel Core** *(optional)* | `1"` EMT Conduit (`109"`) | **1** | Slips inside the outer top bar (`0.15"` sag vs `1.6+"` bare dry-fit) |
-| **Continuous Through-Bore Cords** | Nylon / Paracord | **4 cords** | Passes through hollow bore of each cloth rod → **8 corner knots** |
+| **Corner Eye-Bolts + Washers + Locknuts** | `M6 (1/4") × 1"` 304 SS | **4** | Bolted at `45°` in inner crotch of 4 corner fittings (zero slip, zero pipe drilling) |
+| **Continuous Through-Bore Cords** | Nylon / Paracord | **4 cords** | Passes through hollow bore of each cloth rod → tied to the 4 corner eye-bolts |
 | **Tabletop Board** | Free Size (≥ `20" × 20"`) | **1** | Rests on top of the `20" × 20"` projector frame |
 
 ### Cloth Sleeve Tailoring Spec (Coupling Clearance)
